@@ -6,54 +6,17 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const fmt=n=>"₪"+(Math.round(n*100)/100).toFixed(2).replace(/\.00$/,"").replace(/(\.\d)0$/,"$1");
 const DAYS=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
 const ST={new:"חדשה",preparing:"בהכנה",out:"בדרך אליך",ready:"מוכנה לאיסוף",delivered:"נמסרה",cancelled:"בוטלה"};
-const D=[ // id,name,cat,price,unit,origin,org,months,kcal,note,desc,stock
-["tomato","עגבניות","veg",9.9,"kg","גליל",0,[1,2,3,4,10,11,12],18,"עשירות בליקופן ובוויטמין C","עגבניות אדומות ובשלות, מתוקות ועסיסיות. מתאימות לסלט, לרוטב ולכל מה שביניהם.",60],
-["cucumber","מלפפונים","veg",7.9,"kg","בקעת הירדן",0,[1,2,3,4,10,11,12],15,"96% מים, קלורי מאוד","מלפפונים פריכים וקטנים בסגנון ישראלי. מושלמים לסלט ולנשנוש.",50],
-["carrot","גזר","veg",6.5,"kg","הנגב",0,[1,2,3,4,11,12],41,"מקור לבטא-קרוטן וויטמין A","גזר מתוק וצבעוני, טוב נא, מבושל או מיץ.",70],
-["pepper","פלפל חריף","veg",14.9,"kg","עמק החולה",0,[5,6,7,8,9,10],40,"עשיר בוויטמין C","פלפלים חריפים אדומים וצהובים להכנת שתא, חריף ותבשילים.",15],
-["lettuce","חסה","veg",5.5,"unit","מושב",1,[1,2,3,4,11,12],15,"מקור לסיבים ולחומצה פולית","חסה טרייה מקטיף הבוקר, אורגנית ופריכה.",40],
-["onion","בצל יבש","veg",4.9,"kg","הנגב",0,[1,2,3,4,5,6,7,8,9,10,11,12],40,"מקור לסיבים תזונתיים","בצל יבש לכל מטבח, שומר טריות שבועות.",90],
-["garlic","שום","veg",29.9,"kg","מושב",1,[6,7,8,9,10,11,12],149,"מכיל אליצין","שום אורגני בניחוח חזק. ראשים שלמים וגדולים.",20],
-["eggplant","חצילים","veg",8.9,"kg","ערבה",0,[5,6,7,8,9,10],25,"עשיר בסיבים","חצילים מבריקים לצלייה, למטבוחה ולסלט.",30],
-["broccoli","ברוקולי","veg",12.9,"kg","גליל",1,[11,12,1,2,3],34,"עשיר בוויטמין C ו-K","ברוקולי אורגני בפרחים קומפקטיים וירוקים.",25],
-["apple","תפוחי עץ אדומים","fruit",11.9,"kg","רמת הגולן",0,[8,9,10,11,12],52,"מקור לסיבים","תפוחים פריכים ומתוקים מהגולן.",80],
-["banana","בננות","fruit",8.9,"kg","בקעה",0,[1,2,3,4,5,6,7,8,9,10,11,12],89,"עשירות באשלגן","בננות ישראליות קטנות ומתוקות.",45],
-["orange","תפוזים","fruit",5.9,"kg","השרון",0,[11,12,1,2,3,4],47,"עשירים בוויטמין C","תפוזים לאכילה ולמיץ, עסיסיים במיוחד בעונה.",100],
-["lemon","לימונים","fruit",7.9,"kg","השרון",1,[11,12,1,2,3,4],29,"עשיר בוויטמין C","לימונים אורגניים עם קליפה דקה.",50],
-["strawberry","תותים","fruit",24.9,"kg","נגב מערבי",0,[12,1,2,3,4],32,"עשירים בוויטמין C ומנגן","תותים אדומים ומתוקים, מגיעים באריזה קשיחה.",12],
-["avocado","אבוקדו","fruit",16.9,"kg","גליל מערבי",0,[10,11,12,1,2,3],160,"שומנים בריאים וסיבים","אבוקדו שמנמן ובשל לאכילה היום או בעוד יומיים.",35],
-["grapes","ענבים","fruit",19.9,"kg","יהודה",0,[6,7,8,9,10],69,"מכילים נוגדי חמצון","ענבים שחורים מתוקים וללא גרעינים.",0],
-["mango","מנגו","fruit",18.9,"kg","בקעה",1,[6,7,8,9],60,"עשיר בוויטמין A ו-C","מנגו אורגני בשל, ריחני ועסיסי.",0],
-["pomegranate","רימונים","fruit",12.9,"kg","גליל",1,[9,10,11,12],83,"עשיר בנוגדי חמצון","רימונים אדומים וגדולים מלאי גרגרים.",30],
-["watermelon","אבטיח פרוסות","fruit",4.5,"kg","עמק",0,[5,6,7,8,9],30,"90% מים","אבטיח אדום וקר, חתוך לפרוסות.",0],
-["pear","אגסים","fruit",13.9,"kg","גולן",0,[8,9,10,11,12],57,"מקור לסיבים","אגסים עסיסיים וריחניים מהגולן.",25]
-];
-const SALE={cucumber:.2,orange:.15,avocado:.1,banana:.15};
-function seed(){
- const products=D.map((a,i)=>({id:a[0],name:a[1],cat:a[2],price:a[3],unit:a[4],origin:a[5],org:!!a[6],months:a[7],kcal:a[8],note:a[9],desc:a[10],stock:a[11],sale:SALE[a[0]]||0,img:`img/${a[0]}.jpg`,active:true,pop:i<8?1:0}));
- const settings={shop:"ירקניה",phone:"972500000000",addr:"השוק, ישראל",minOrder:60,freeFrom:150,fee:25,lead:2,pw:"admin123",
-  hours:["9-12,12-15,15-18,18-21","9-12,12-15,15-18,18-21","9-12,12-15,15-18,18-21","9-12,12-15,15-18,18-21","9-12,12-15,15-18,18-21","9-11,11-13",""]};
- const coupons=[{code:"YARAK10",type:"pct",value:10,min:0,active:true},{code:"FIRST20",type:"fix",value:20,min:80,active:true},{code:"FREESHIP",type:"ship",value:0,min:0,active:true}];
- // seeded demo orders
- let r=7;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
- const names=["דנה לוי","אורי כהן","מיכל ברק","יוסי אברהם","נועה פרידמן","רון מזרחי","שירה אדלר","עמית גולן","תמר שחר","אלון דיין","רונית עוז","גיל נבון"];
- const streets=["הרצל 12","ויצמן 5","הגפן 8","בן גוריון 21","הנשיא 3","השקד 14"];
- const orders=[];let seq=1000;const now=Date.now();
- for(let i=0;i<30;i++){
-  const daysAgo=Math.floor(i/3.2);const ts=now-daysAgo*864e5-Math.floor(rnd()*6e7);
-  const n=3+Math.floor(rnd()*5),items=[],used={};
-  while(items.length<n){const p=products[Math.floor(rnd()*products.length)];if(used[p.id]||!p.stock)continue;used[p.id]=1;const q=p.unit==="kg"?(1+Math.floor(rnd()*4))*.5+.5:1+Math.floor(rnd()*3);items.push({id:p.id,name:p.name,unit:p.unit,qty:q,price:+(p.price*(1-p.sale)).toFixed(2)})}
-  const sub=items.reduce((a,x)=>a+x.price*x.qty,0),mode=rnd()<.8?"delivery":"pickup",fee=mode==="pickup"||sub>=150?0:25;
-  const nm=names[Math.floor(rnd()*names.length)];
-  const st=daysAgo>=1?(rnd()<.06?"cancelled":"delivered"):(["new","new","preparing","out"][Math.floor(rnd()*4)]);
-  orders.push({num:++seq,ts,status:st,name:nm,phone:"05"+(10000000+Math.floor(rnd()*89999999)),addr:streets[Math.floor(rnd()*6)]+", עיר",mode,slot:(daysAgo?"":"")+["9:00–12:00","12:00–15:00","15:00–18:00","18:00–21:00"][Math.floor(rnd()*4)],pay:["cash","bit","terminal"][Math.floor(rnd()*3)],note:"",subst:"call",items,sub:+sub.toFixed(2),disc:0,fee,total:+(sub+fee).toFixed(2),coupon:"",hist:[{s:st,t:ts}]});
- }
- orders.sort((a,b)=>b.ts-a.ts);
- return{products,settings,coupons,orders,seq,v:2};
-}
-let DB;try{DB=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
-if(!DB||DB.v!==2)DB=seed();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toast("שמירה נכשלה (אחסון מלא?)")}}
+const API="https://yarkania-api.idanatwork.workers.dev";
+let DB={products:[],settings:{hours:[]},coupons:[],orders:[]};
+let TOKEN=sessionStorage.getItem("ykt")||"";
+async function api(method,path,body,auth){const h={"content-type":"application/json"};if(auth&&TOKEN)h.authorization="Bearer "+TOKEN;
+ let r;try{r=await fetch(API+path,{method,headers:h,body:body?JSON.stringify(body):undefined})}catch(e){throw new Error("אין חיבור לשרת")}
+ const j=await r.json().catch(()=>({}));if(r.status===401&&auth){TOKEN="";sessionStorage.removeItem("ykt")}
+ if(!r.ok)throw new Error(j.error||"שגיאה");return j}
+async function loadShop(){const j=await api("GET","/api/shop");DB.products=j.products;DB.settings=j.settings;for(const id of Object.keys(cart))if(!prod(id))delete cart[id];saveCart()}
+async function loadAdmin(){const j=await api("GET","/api/admin/data",null,true);DB.products=j.products;DB.settings=j.settings;DB.orders=j.orders;DB.coupons=j.coupons;adminLoaded=true}
+let adminLoaded=false;
+function save(){}
 let cart={};try{cart=JSON.parse(localStorage.getItem("yk2cart")||"{}")}catch(e){}
 let ck={coupon:"",mode:"delivery",slot:"",pay:"cash",subst:"call"};
 function saveCart(){try{localStorage.setItem("yk2cart",JSON.stringify(cart))}catch(e){}}
@@ -68,7 +31,7 @@ function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clea
 /* ---- pricing ---- */
 function totals(){
  let sub=0,list=0;for(const[id,q]of Object.entries(cart)){const p=prod(id);if(!p)continue;sub+=price(p)*q;list+=p.price*q}
- const c=DB.coupons.find(c=>c.active&&c.code===ck.coupon);
+ const c=ck.cdef&&ck.cdef.code===ck.coupon?ck.cdef:null;
  let cpn=0,cpnMsg="",shipFree=false;
  if(ck.coupon){if(!c)cpnMsg="קוד לא תקין";else if(sub<c.min)cpnMsg=`הקוד תקף מעל ${fmt(c.min)}`;else{if(c.type==="pct")cpn=sub*c.value/100;else if(c.type==="fix")cpn=Math.min(c.value,sub);else shipFree=true;cpnMsg="✓ הקוד הוחל"}}
  const after=sub-cpn;
@@ -83,15 +46,11 @@ function slotList(){
   out.push({label,closed:!rs.length,items:rs.map(([a,b])=>{const st=new Date(d);st.setHours(a);return{key:label+" · "+a+":00–"+b+":00",t:a+":00–"+b+":00",ok:st-now>S().lead*36e5}})})}
  return out}
 /* ---- stock/orders ---- */
-function placeOrder(f){
- const items=Object.entries(cart).map(([id,q])=>{const p=prod(id);return{id,name:p.name,unit:p.unit,qty:q,price:price(p)}});
- const t=totals();DB.seq++;
- const o={num:DB.seq,ts:Date.now(),status:"new",name:f.name,phone:f.phone,addr:f.addr,mode:ck.mode,slot:ck.slot,pay:ck.pay,note:f.note,subst:ck.subst,items,sub:+t.sub.toFixed(2),disc:+t.cpn.toFixed(2),fee:t.fee,total:+t.total.toFixed(2),coupon:t.cpn||t.shipFree?ck.coupon:"",hist:[{s:"new",t:Date.now()}]};
- items.forEach(i=>{const p=prod(i.id);p.stock=Math.max(0,p.stock-i.qty)});
- DB.orders.unshift(o);save();cart={};saveCart();ck.coupon="";ck.slot="";return o}
-function setStatus(num,s){const o=DB.orders.find(o=>o.num===num);if(!o||o.status===s)return;
- if(s==="cancelled"&&o.status!=="cancelled")o.items.forEach(i=>{const p=prod(i.id);if(p)p.stock+=i.qty});
- o.status=s;o.hist.push({s,t:Date.now()});save()}
+async function placeOrder(f){const body={name:f.name,phone:f.phone,addr:f.addr,note:f.note,mode:ck.mode,slot:ck.slot,pay:ck.pay,subst:ck.subst,coupon:ck.coupon,items:Object.entries(cart).map(([id,qty])=>({id,qty}))};
+ const j=await api("POST","/api/order",body);const o=j.order;let mine=[];try{mine=JSON.parse(localStorage.getItem("yk3mine")||"[]")}catch(e){}
+ mine.unshift(o);try{localStorage.setItem("yk3mine",JSON.stringify(mine.slice(0,10)))}catch(e){}
+ cart={};saveCart();ck.coupon="";ck.cdef=null;ck.slot="";return o}
+async function setStatus(num,s){try{await api("PUT","/api/admin/order/"+num+"/status",{status:s},true);await loadAdmin()}catch(e){toast(e.message)}}
 const NEXT=o=>({new:"preparing",preparing:o.mode==="pickup"?"ready":"out",out:"delivered",ready:"delivered"}[o.status]);
 const NEXTL={preparing:"התחל הכנה",out:"יצא למשלוח",ready:"מוכנה לאיסוף",delivered:"סמן כנמסרה"};
 const dt=ts=>new Date(ts).toLocaleString("he-IL",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"});
@@ -106,8 +65,8 @@ const BOXES=[{n:"סל משפחתי שבועי",d:"הבסיס לשבוע: ירק�
 {n:"סל בריאות ואורגני",d:"רק אורגני: ירוקים, שום ולימון.",items:{lettuce:2,broccoli:1,garlic:.25,lemon:1},disc:.05}];
 function boxLive(b){return Object.entries(b.items).filter(([id])=>{const p=prod(id);return p&&p.active&&p.stock>0})}
 function head(){const n=Object.keys(cart).length,t=totals();
- return `<div class="demo">אתר הדגמה · המחירים והמוצרים לדוגמה</div><div class="top"><a href="#/" class="logo" style="text-decoration:none">${esc(S().shop.slice(0,3))}<span>${esc(S().shop.slice(3))}</span></a><nav><a href="#/">החנות</a><a href="#/boxes">סלים מוכנים</a><a href="#/track">מעקב הזמנה</a><a href="#/about">אודות</a></nav><div class="sp"></div><a href="#/admin" class="tag" style="text-decoration:none">ניהול</a><button class="cartbtn" data-act="cart">🧺 הסל <b>${n}</b> ${n?fmt(t.total):""}</button></div>`}
-function foot(){return `<footer>${esc(S().shop)} · ${esc(S().addr)} · וואטסאפ ${esc(S().phone)}<br>אתר הדגמה · נבנה על ידי עידן בלומנפלד · תמונות: Wikimedia Commons</footer>`}
+ return `<div class="demo">אתר הדגמה · המחירים והמוצרים לדוגמה</div><div class="top"><a href="#/" class="logo" style="text-decoration:none">${esc(S().shop.slice(0,3))}<span>${esc(S().shop.slice(3))}</span></a><nav><a href="#/">החנות</a><a href="#/boxes">סלים מוכנים</a><a href="#/track">מעקב הזמנה</a><a href="#/about">אודות</a></nav><div class="sp"></div><button class="cartbtn" data-act="cart">🧺 הסל <b>${n}</b> ${n?fmt(t.total):""}</button></div>`}
+function foot(){return `<footer>${esc(S().shop)} · ${esc(S().addr)} · וואטסאפ ${esc(S().phone)}<br>אתר הדגמה · נבנה על ידי עידן בלומנפלד · תמונות: Wikimedia Commons · <a href="#/admin" style="opacity:.6">ניהול</a></footer>`}
 function pcard(p){const q=cart[p.id]||0,pr=price(p),out=p.stock<=0;
  return `<div class="p"><div class="im"><img loading="lazy" src="${p.img}" alt="${esc(p.name)}"><a href="#/p/${p.id}" aria-label="${esc(p.name)}"></a><div class="badges">${out?`<span class="bg" style="background:#666">אזל</span>`:""}${p.sale?`<span class="bg sale">מבצע −${Math.round(p.sale*100)}%</span>`:""}${p.org?`<span class="bg org">אורגני</span>`:""}${inSeason(p)?`<span class="bg sea">בעונה</span>`:""}</div></div>
  <div class="bd"><h3><a class="lnk" href="#/p/${p.id}">${esc(p.name)}</a></h3><div class="or">${esc(p.origin)}</div><div class="pr"><b class="price">${fmt(pr)}</b>${p.sale?`<s>${fmt(p.price)}</s>`:""}<small>${p.unit==="kg"?"לק״ג":"ליחידה"}</small></div>
@@ -159,14 +118,16 @@ function vCheckout(){
  <div class="panel"><h3>3. פרטים</h3><div class="fl"><label>שם מלא<input id="f_name" value="${esc(v.name||"")}"></label><label>טלפון<input id="f_phone" type="tel" placeholder="05X-XXXXXXX" value="${esc(v.phone||"")}"></label>${ck.mode==="delivery"?`<label class="w">כתובת (רחוב, מספר, עיר)<input id="f_addr" value="${esc(v.addr||"")}"></label>`:""}<label class="w">הערות להזמנה<textarea id="f_note" rows="2" placeholder="קומה, קוד כניסה, העדפות…">${esc(v.note||"")}</textarea></label></div></div>
  <div class="panel"><h3>4. אם חסר מוצר</h3>${[["call","להתקשר אליי"],["swap","להחליף במוצר דומה"],["skip","להוריד מההזמנה"]].map(([k,n])=>`<div class="opt ${ck.subst===k?"on":""}" data-subst="${k}">${n}</div>`).join("")}</div>
  <div class="panel"><h3>5. תשלום</h3>${Object.entries(PAY).filter(([k])=>k!=="terminal"||ck.mode==="delivery").map(([k,n])=>`<div class="opt ${ck.pay===k?"on":""}" data-pay="${k}">${n}</div>`).join("")}<div class="opt dis">💳 כרטיס אשראי באתר <small>(בקרוב)</small></div></div></div>
- <div class="sticky"><div class="panel"><h3>סיכום הזמנה</h3>${Object.entries(cart).map(([id,q])=>{const p=prod(id);return `<div class="tot"><span>${esc(p.name)} <small style="color:var(--mut)">× ${lab(p,q)}</small></span><span>${fmt(price(p)*q)}</span></div>`}).join("")}<div class="sec" style="margin-top:10px"><div style="display:flex;gap:8px"><input type="text" id="cpn" placeholder="קוד קופון" value="${esc(ck.coupon)}" style="flex:1"><button class="btn alt" data-act="coupon">החל</button></div><div class="msg ${t.cpnMsg.startsWith("✓")?"ok":"err"}">${esc(t.cpnMsg)}</div></div>${sumHtml(t)}<div class="msg err" id="cerr"></div><button class="btn" data-act="place" style="width:100%;padding:14px;margin-top:10px;font-size:17px">אישור הזמנה</button><small style="color:var(--mut);display:block;margin-top:8px">התשלום מתבצע בעת קבלת ההזמנה.</small></div></div></div></div>`+foot()}
+ <div class="sticky"><div class="panel"><h3>סיכום הזמנה</h3>${Object.entries(cart).map(([id,q])=>{const p=prod(id);return `<div class="tot"><span>${esc(p.name)} <small style="color:var(--mut)">× ${lab(p,q)}</small></span><span>${fmt(price(p)*q)}</span></div>`}).join("")}<div class="sec" style="margin-top:10px"><div style="display:flex;gap:8px"><input type="text" id="cpn" placeholder="קוד קופון" value="${esc(ck.coupon)}" style="flex:1"><button class="btn alt" data-act="coupon">החל</button></div><div class="msg ${t.cpnMsg.startsWith("✓")?"ok":"err"}">${esc(t.cpnMsg||window._cmsg||"")}</div></div>${sumHtml(t)}<div class="msg err" id="cerr"></div><button class="btn" data-act="place" style="width:100%;padding:14px;margin-top:10px;font-size:17px">אישור הזמנה</button><small style="color:var(--mut);display:block;margin-top:8px">התשלום מתבצע בעת קבלת ההזמנה.</small></div></div></div></div>`+foot()}
 function readForm(){window._cf={name:$("#f_name")?.value||"",phone:$("#f_phone")?.value||"",addr:$("#f_addr")?.value||"",note:$("#f_note")?.value||""}}
-function submitOrder(){readForm();const f=window._cf,t=totals();let e="";
+async function submitOrder(){readForm();const f=window._cf,t=totals();let e="";
  if(t.after<S().minOrder)e=`מינימום הזמנה ${fmt(S().minOrder)}`;
  else if(!ck.slot)e="בחרו חלון זמן";else if(f.name.trim().length<2)e="נא למלא שם";else if(!/^05\d{8}$/.test(f.phone.replace(/[-\s]/g,"")))e="מספר טלפון לא תקין";else if(ck.mode==="delivery"&&f.addr.trim().length<5)e="נא למלא כתובת";
  for(const[id,q]of Object.entries(cart)){const p=prod(id);if(!p||p.stock<q){e=`${p?p.name:"מוצר"}: אין מספיק מלאי`;break}}
  if(e){$("#cerr").textContent=e;return}
- f.phone=f.phone.replace(/[-\s]/g,"");const o=placeOrder(f);window._cf=null;location.hash="#/order/"+o.num}
+ f.phone=f.phone.replace(/[-\s]/g,"");const btn=$('[data-act="place"]');btn.disabled=true;btn.textContent="שולח…";
+ try{const o=await placeOrder(f);window._cf=null;location.hash="#/order/"+o.num}
+ catch(err){btn.disabled=false;btn.textContent="אישור הזמנה";$("#cerr").textContent=err.message;try{await loadShop()}catch(x){}}}
 function waLink(o){const lines=o.items.map(i=>`• ${i.name} – ${i.unit==="kg"?i.qty+" ק״ג":i.qty+" יח׳"}`).join("\n");
  const txt=`הזמנה #${o.num} מהאתר 🥕\nשם: ${o.name}\nטלפון: ${o.phone}\n${o.mode==="pickup"?"איסוף עצמי":"כתובת: "+o.addr}\nזמן: ${o.slot}\n\n${lines}\n\nסה״כ: ${fmt(o.total)} (${PAY[o.pay]})${o.note?"\nהערות: "+o.note:""}`;
  return "https://wa.me/"+S().phone+"?text="+encodeURIComponent(txt)}
@@ -174,17 +135,19 @@ function trackSteps(o){const flow=o.mode==="pickup"?["new","preparing","ready","
  if(o.status==="cancelled")return `<div class="prog" style="background:#fde8e5">ההזמנה בוטלה.</div>`;
  return `<div class="steps">${flow.map((s,i)=>`<div class="${i<=idx?"on":""}">${ST[s]}</div>`).join("")}</div>`}
 function orderCard(o){return `<div class="panel"><div class="row2" style="justify-content:space-between"><h3 style="margin:0">הזמנה #${o.num}</h3>${stag(o.status)}</div>${trackSteps(o)}<div class="kv"><span>${o.mode==="pickup"?"איסוף":"משלוח"}</span><b><bdi dir="ltr">${esc(o.slot)}</bdi></b>${o.mode==="delivery"?`<span>כתובת</span><b>${esc(o.addr)}</b>`:""}<span>תשלום</span><b>${PAY[o.pay]}</b></div>${o.items.map(i=>`<div class="tot"><span>${esc(i.name)} × ${i.unit==="kg"?i.qty+" ק״ג":i.qty+" יח׳"}</span><span>${fmt(i.price*i.qty)}</span></div>`).join("")}${o.disc?`<div class="tot d"><span>קופון ${esc(o.coupon)}</span><span>−${fmt(o.disc)}</span></div>`:""}<div class="tot"><span>משלוח</span><span>${o.fee?fmt(o.fee):"חינם"}</span></div><div class="tot big"><span>סה״כ</span><span>${fmt(o.total)}</span></div></div>`}
-function vOrder(num){const o=DB.orders.find(o=>o.num===+num);if(!o)return head()+`<div class="page"><div class="empty">הזמנה לא נמצאה במכשיר הזה.</div></div>`+foot();
+function mineOrders(){try{return JSON.parse(localStorage.getItem("yk3mine")||"[]")}catch(e){return[]}}
+async function refreshOrder(num){const o=mineOrders().find(o=>o.num===+num);if(!o)return;try{const j=await api("GET",`/api/track?num=${o.num}&phone=${o.phone}`);const m=mineOrders().map(x=>x.num===o.num?j.order:x);localStorage.setItem("yk3mine",JSON.stringify(m));if(j.order.status!==o.status&&location.hash.startsWith("#/order/"))render()}catch(e){}}
+function vOrder(num){const o=mineOrders().find(o=>o.num===+num);if(!o)return head()+`<div class="page"><div class="empty">הזמנה לא נמצאה במכשיר הזה. אפשר לחפש ב<a href="#/track">מעקב הזמנה</a>.</div></div>`+foot();
  return head()+`<div class="page" style="max-width:720px"><div class="ok"><div style="font-size:46px">✅</div><h1>תודה ${esc(o.name.split(" ")[0])}, ההזמנה התקבלה!</h1><p>מספר הזמנה <b>#${o.num}</b>. שמרו אותו למעקב.</p><a href="${waLink(o)}" target="_blank" rel="noopener"><button class="btn" style="padding:12px 22px">שליחת ההזמנה לחנות בוואטסאפ 💬</button></a><p style="font-size:13px;color:var(--mut)">בגרסה המלאה ההזמנה נשלחת לחנות אוטומטית. בהדגמה היא נשמרת בדפדפן, ואפשר לראות אותה בעמוד הניהול.</p></div><div style="height:16px"></div>${orderCard(o)}<a href="#/"><button class="btn alt">חזרה לחנות</button></a></div>`+foot()}
 function vTrack(){const r=window._trk;return head()+`<div class="page" style="max-width:620px"><h1>מעקב הזמנה</h1><div class="panel"><div class="fl"><label>מספר הזמנה<input id="t_num" inputmode="numeric"></label><label>טלפון<input id="t_ph" type="tel"></label></div><button class="btn" data-act="track" style="margin-top:10px">חיפוש</button><div class="msg err" id="terr"></div></div>${r?orderCard(r):""}</div>`+foot()}
 
 /* ============ ADMIN ============ */
-const isAdmin=()=>sessionStorage.getItem("ykadm")==="1";
+const isAdmin=()=>!!TOKEN;
 function aside(cur){const nw=DB.orders.filter(o=>o.status==="new").length;
  const L=[["","📊 דשבורד"],["orders","📦 הזמנות",nw],["products","🥕 מוצרים"],["coupons","🏷 קופונים"],["settings","⚙ הגדרות"]];
  return `<div class="side"><div class="logo">ניהול · ${esc(S().shop)}</div>${L.map(([k,n,b])=>`<a href="#/admin${k?"/"+k:""}" class="${cur===k?"on":""}">${n}${b?`<b>${b}</b>`:""}</a>`).join("")}<a href="#/">← לאתר</a><a href="#" data-act="logout">יציאה</a></div>`}
 function vAdmin(sub,arg){
- if(!isAdmin())return `<div class="login"><div class="logo">ניהול ירקניה</div><p style="color:var(--mut)">כניסה לצוות החנות</p><input type="password" id="apw" placeholder="סיסמה" style="width:100%;margin-bottom:10px"><button class="btn" data-act="login" style="width:100%">כניסה</button><div class="msg err" id="lerr"></div><small style="color:var(--mut)">הדגמה: הסיסמה היא ${esc(S().pw)}. בגרסה האמיתית: כניסה מאובטחת בשרת.</small></div>`;
+ if(!isAdmin())return `<div class="login"><div class="logo">ניהול ירקניה</div><p style="color:var(--mut)">כניסה לצוות החנות</p><input type="password" id="apw" placeholder="סיסמה" style="width:100%;margin-bottom:10px"><button class="btn" data-act="login" style="width:100%">כניסה</button><div class="msg err" id="lerr"></div></div>`;
  let h="";
  if(sub==="orders")h=aOrders();else if(sub==="products")h=arg?aProdEdit(arg):aProducts();else if(sub==="coupons")h=aCoupons();else if(sub==="settings")h=aSettings();else h=aDash();
  return `<div class="adm">${aside(sub||"")}<div class="main">${h}</div></div>`}
@@ -216,7 +179,7 @@ function aProdEdit(id){const isNew=id==="new",p=isNew?{id:"",name:"",cat:"veg",p
  window._ed=window._ed&&window._ed.__id===id?window._ed:{...JSON.parse(JSON.stringify(p)),__id:id};const e=window._ed;
  return `<a href="#/admin/products">← חזרה</a><h1>${isNew?"מוצר חדש":"עריכת "+esc(p.name)}</h1><div class="panel"><div class="fl"><label>שם<input id="e_name" value="${esc(e.name)}"></label><label>מקור<input id="e_origin" value="${esc(e.origin)}"></label><label>קטגוריה<select id="e_cat"><option value="veg" ${e.cat==="veg"?"selected":""}>ירקות</option><option value="fruit" ${e.cat==="fruit"?"selected":""}>פירות</option></select></label><label>יחידת מכירה<select id="e_unit"><option value="kg" ${e.unit==="kg"?"selected":""}>לק״ג</option><option value="unit" ${e.unit==="unit"?"selected":""}>ליחידה</option></select></label><label>מחיר ₪<input id="e_price" type="number" step="0.1" value="${e.price}"></label><label>מבצע %<input id="e_sale" type="number" min="0" max="90" value="${Math.round((e.sale||0)*100)}"></label><label>מלאי<input id="e_stock" type="number" min="0" step="0.5" value="${e.stock}"></label><label>קלוריות ל-100 גרם<input id="e_kcal" type="number" value="${e.kcal}"></label><label class="w">תיאור<textarea id="e_desc" rows="3">${esc(e.desc)}</textarea></label><label class="w">הערה תזונתית<input id="e_note" value="${esc(e.note)}"></label><label class="w">חודשי עונה (מופרדים בפסיק, 1-12)<input id="e_months" value="${e.months.join(",")}"></label><label class="chk w" style="flex-direction:row"><input type="checkbox" id="e_org" ${e.org?"checked":""}>מוצר אורגני</label><label class="w">תמונה<input type="file" id="e_file" accept="image/*"></label><div class="w"><img id="e_prev" src="${e.img}" style="max-width:220px;border-radius:12px" alt=""></div></div><div class="row2" style="margin-top:12px"><button class="btn" data-act="saveprod">שמירה</button>${isNew?"":`<button class="btn alt" data-act="delprod" style="color:var(--r)">מחיקת מוצר</button>`}</div><div class="msg err" id="eerr"></div></div>`}
 function aCoupons(){return `<h1>קופונים</h1><div class="tw"><table class="t"><tr><th>קוד</th><th>סוג</th><th>ערך</th><th>מינימום</th><th>פעיל</th><th></th></tr>${DB.coupons.map((c,i)=>`<tr><td><b>${esc(c.code)}</b></td><td>${{pct:"אחוז",fix:"סכום קבוע",ship:"משלוח חינם"}[c.type]}</td><td>${c.type==="pct"?c.value+"%":c.type==="fix"?fmt(c.value):"—"}</td><td>${fmt(c.min)}</td><td><input type="checkbox" ${c.active?"checked":""} data-cact="${i}"></td><td><button class="btn alt" data-cdel="${i}" style="color:var(--r)">מחיקה</button></td></tr>`).join("")}</table></div><div class="panel" style="margin-top:16px"><h3>קופון חדש</h3><div class="fl"><label>קוד<input id="c_code" placeholder="SUMMER15"></label><label>סוג<select id="c_type"><option value="pct">אחוז הנחה</option><option value="fix">סכום קבוע</option><option value="ship">משלוח חינם</option></select></label><label>ערך<input id="c_val" type="number" value="10"></label><label>הזמנה מינימלית ₪<input id="c_min" type="number" value="0"></label></div><button class="btn" data-act="addcpn" style="margin-top:10px">הוספה</button><div class="msg err" id="cerr2"></div></div>`}
-function aSettings(){const s=S();return `<h1>הגדרות</h1><div class="panel"><h3>פרטי החנות</h3><div class="fl"><label>שם החנות<input id="s_shop" value="${esc(s.shop)}"></label><label>וואטסאפ (בפורמט 9725XXXXXXXX)<input id="s_phone" value="${esc(s.phone)}"></label><label class="w">כתובת<input id="s_addr" value="${esc(s.addr)}"></label></div></div><div class="panel"><h3>משלוחים</h3><div class="fl"><label>מינימום הזמנה ₪<input id="s_min" type="number" value="${s.minOrder}"></label><label>משלוח חינם מעל ₪<input id="s_free" type="number" value="${s.freeFrom}"></label><label>דמי משלוח ₪<input id="s_fee" type="number" value="${s.fee}"></label><label>שעות הכנה מראש<input id="s_lead" type="number" value="${s.lead}"></label></div></div><div class="panel"><h3>חלונות משלוח לפי יום</h3><small style="color:var(--mut)">פורמט: 9-12,12-15. ריק = סגור.</small><div class="fl" style="margin-top:8px">${DAYS.map((d,i)=>`<label>${d}<input id="s_h${i}" value="${esc(s.hours[i])}"></label>`).join("")}</div></div><div class="panel"><h3>אבטחה</h3><div class="fl"><label>סיסמת ניהול<input id="s_pw" value="${esc(s.pw)}"></label></div></div><div class="row2"><button class="btn" data-act="savesettings">שמירה</button><button class="btn alt" data-act="reset" style="color:var(--r)">איפוס נתוני הדגמה</button></div>`}
+function aSettings(){const s=S();return `<h1>הגדרות</h1><div class="panel"><h3>פרטי החנות</h3><div class="fl"><label>שם החנות<input id="s_shop" value="${esc(s.shop)}"></label><label>וואטסאפ (בפורמט 9725XXXXXXXX)<input id="s_phone" value="${esc(s.phone)}"></label><label class="w">כתובת<input id="s_addr" value="${esc(s.addr)}"></label></div></div><div class="panel"><h3>משלוחים</h3><div class="fl"><label>מינימום הזמנה ₪<input id="s_min" type="number" value="${s.minOrder}"></label><label>משלוח חינם מעל ₪<input id="s_free" type="number" value="${s.freeFrom}"></label><label>דמי משלוח ₪<input id="s_fee" type="number" value="${s.fee}"></label><label>שעות הכנה מראש<input id="s_lead" type="number" value="${s.lead}"></label></div></div><div class="panel"><h3>חלונות משלוח לפי יום</h3><small style="color:var(--mut)">פורמט: 9-12,12-15. ריק = סגור.</small><div class="fl" style="margin-top:8px">${DAYS.map((d,i)=>`<label>${d}<input id="s_h${i}" value="${esc(s.hours[i])}"></label>`).join("")}</div></div><div class="panel"><h3>אבטחה</h3><div class="fl"><label>סיסמת ניהול חדשה (ריק = ללא שינוי, לפחות 8 תווים)<input id="s_pw" type="password" autocomplete="new-password"></label></div></div><div class="row2"><button class="btn" data-act="savesettings">שמירה</button><button class="btn alt" data-act="refresh">רענון נתונים</button></div>`}
 function csv(){const rows=[["מספר","תאריך","לקוח","טלפון","סוג","סכום","סטטוס","תשלום"],...DB.orders.map(o=>[o.num,new Date(o.ts).toISOString().slice(0,16),o.name,o.phone,o.mode,o.total,ST[o.status],PAY[o.pay]])];
  const b=new Blob(["\ufeff"+rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="orders.csv";a.click()}
 
@@ -224,15 +187,16 @@ function csv(){const rows=[["מספר","תאריך","לקוח","טלפון","ס�
 let openOrd=null;
 function render(){
  const h=location.hash.replace(/^#\/?/,""),[a,b,c]=h.split("/");const app=$("#app");
- if(a==="admin"){app.innerHTML=vAdmin(b||"",c)+(openOrd?orderDrawer(openOrd):"");return}
+ if(a==="admin"){if(isAdmin()&&!adminLoaded){app.innerHTML='<div class="login">טוען…</div>';loadAdmin().then(render).catch(()=>{TOKEN="";render()});return}app.innerHTML=vAdmin(b||"",c)+(openOrd?orderDrawer(openOrd):"");return}
  let v;
- if(a==="p")v=vProduct(b);else if(a==="checkout")v=vCheckout();else if(a==="order")v=vOrder(b);else if(a==="track")v=vTrack();else if(a==="about")v=vAbout();else if(a==="boxes")v=vBoxes();else v=vHome();
+ if(a==="p")v=vProduct(b);else if(a==="checkout")v=vCheckout();else if(a==="order"){v=vOrder(b);setTimeout(()=>refreshOrder(b),0)}else if(a==="track")v=vTrack();else if(a==="about")v=vAbout();else if(a==="boxes")v=vBoxes();else v=vHome();
  app.innerHTML=v+(drawer?drawerHtml():"");
  if(!a||a==="")fillGrid();
 }
 let lastH=location.hash;
 window.addEventListener("hashchange",()=>{drawer=false;openOrd=null;window._ed=null;if(lastH.split("/")[0]!==location.hash.split("/")[0]||true)window.scrollTo(0,0);lastH=location.hash;render()});
 function add(id,d){const p=prod(id);let q=Math.max(0,+((cart[id]||0)+d*stepOf(p)).toFixed(2));if(q>p.stock){q=p.stock;toast("זה כל המלאי שיש ("+lab(p,p.stock)+")")}if(q)cart[id]=q;else delete cart[id];saveCart();render()}
+async function run(f){try{await f()}catch(e){toast(e.message||"שגיאה");$("#eerr")&&($("#eerr").textContent=e.message)}}
 document.addEventListener("click",e=>{
  const t=e.target.closest("[data-a],[data-m],[data-cat],[data-box],[data-act],[data-go],[data-mode],[data-slot],[data-subst],[data-pay],[data-ord],[data-of],[data-setst],[data-cdel]");if(!t)return;
  const d=t.dataset;
@@ -246,34 +210,36 @@ document.addEventListener("click",e=>{
  else if(d.pay){readForm();ck.pay=d.pay;render()}
  else if(d.ord){openOrd=+d.ord;render()}
  else if(d.of){ofilter=d.of;render()}
- else if(d.setst){const[n,s]=d.setst.split(":");setStatus(+n,s);render()}
- else if(d.cdel){DB.coupons.splice(+d.cdel,1);save();render()}
+ else if(d.setst){const[n,s]=d.setst.split(":");run(async()=>{await setStatus(+n,s);render()})}
+ else if(d.cdel){run(async()=>{await api("DELETE","/api/admin/coupon/"+encodeURIComponent(DB.coupons[+d.cdel].code),null,true);await loadAdmin();render()})}
  else switch(d.act){
   case"cart":drawer=true;render();break;case"close":drawer=false;if(!t.closest("a"))render();else setTimeout(render,0);break;
-  case"coupon":readForm();ck.coupon=$("#cpn").value.trim().toUpperCase();render();break;
+  case"coupon":run(async()=>{readForm();const code=$("#cpn").value.trim().toUpperCase();window._cmsg="";if(!code){ck.coupon="";ck.cdef=null}else{const j=await api("POST","/api/coupon",{code});if(j.ok){ck.coupon=code;ck.cdef=j.coupon}else{ck.coupon="";ck.cdef=null;window._cmsg="קוד קופון לא תקין"}}render()});break;
   case"place":submitOrder();break;
-  case"track":{const n=+$("#t_num").value,ph=$("#t_ph").value.replace(/[-\s]/g,"");const o=DB.orders.find(o=>o.num===n&&o.phone===ph);window._trk=o||null;render();if(!o)$("#terr").textContent="לא נמצאה הזמנה (מחפש רק במכשיר הזה)";break}
-  case"login":if($("#apw").value===S().pw){sessionStorage.setItem("ykadm","1");render()}else $("#lerr").textContent="סיסמה שגויה";break;
-  case"logout":e.preventDefault();sessionStorage.removeItem("ykadm");location.hash="#/";break;
+  case"track":run(async()=>{const n=+$("#t_num").value,ph=$("#t_ph").value.replace(/[-\s]/g,"");try{const j=await api("GET",`/api/track?num=${n}&phone=${ph}`);window._trk=j.order;render()}catch(err){window._trk=null;render();$("#terr").textContent=err.message}});break;
+  case"login":run(async()=>{try{const j=await api("POST","/api/admin/login",{pw:$("#apw").value});TOKEN=j.token;sessionStorage.setItem("ykt",TOKEN);adminLoaded=false;render()}catch(err){$("#lerr").textContent=err.message}});break;
+  case"logout":e.preventDefault();api("POST","/api/admin/logout",{},true).catch(()=>{});TOKEN="";adminLoaded=false;sessionStorage.removeItem("ykt");location.hash="#/";break;
+  case"refresh":run(async()=>{await loadAdmin();render();toast("עודכן ✓")});break;
   case"closeo":openOrd=null;render();break;case"print":window.print();break;case"csv":csv();break;
-  case"saveprod":saveProd();break;
-  case"delprod":if(confirm("למחוק את המוצר?")){DB.products=DB.products.filter(p=>p.id!==window._ed.__id);save();location.hash="#/admin/products"}break;
-  case"addcpn":{const code=$("#c_code").value.trim().toUpperCase();if(!/^[A-Z0-9]{3,16}$/.test(code)){$("#cerr2").textContent="קוד: 3-16 אותיות באנגלית/ספרות";break}if(DB.coupons.some(c=>c.code===code)){$("#cerr2").textContent="הקוד קיים";break}DB.coupons.push({code,type:$("#c_type").value,value:+$("#c_val").value,min:+$("#c_min").value,active:true});save();render();break}
-  case"savesettings":{const s=S();s.shop=$("#s_shop").value||"ירקניה";s.phone=$("#s_phone").value.replace(/\D/g,"");s.addr=$("#s_addr").value;s.minOrder=+$("#s_min").value;s.freeFrom=+$("#s_free").value;s.fee=+$("#s_fee").value;s.lead=+$("#s_lead").value;s.pw=$("#s_pw").value||"admin123";s.hours=DAYS.map((_,i)=>$("#s_h"+i).value);save();toast("נשמר ✓");render();break}
-  case"reset":if(confirm("לאפס את כל נתוני ההדגמה?")){localStorage.removeItem(KEY);localStorage.removeItem("yk2cart");location.reload()}break;
+  case"saveprod":run(saveProd);break;
+  case"delprod":if(confirm("למחוק את המוצר?"))run(async()=>{await api("DELETE","/api/admin/product/"+window._ed.__id,null,true);window._ed=null;await loadAdmin();location.hash="#/admin/products"});break;
+  case"addcpn":run(async()=>{const code=$("#c_code").value.trim().toUpperCase();if(!/^[A-Z0-9]{3,16}$/.test(code)){$("#cerr2").textContent="קוד: 3-16 אותיות באנגלית/ספרות";return}if(DB.coupons.some(c=>c.code===code)){$("#cerr2").textContent="הקוד קיים";return}await api("POST","/api/admin/coupon",{code,type:$("#c_type").value,value:+$("#c_val").value,min:+$("#c_min").value},true);await loadAdmin();render()});break;
+  case"savesettings":run(async()=>{const b={shop:$("#s_shop").value,phone:$("#s_phone").value,addr:$("#s_addr").value,minOrder:+$("#s_min").value,freeFrom:+$("#s_free").value,fee:+$("#s_fee").value,lead:+$("#s_lead").value,hours:DAYS.map((_,i)=>$("#s_h"+i).value)};const pw=$("#s_pw").value;if(pw)b.newpw=pw;await api("PUT","/api/admin/settings",b,true);await loadAdmin();toast("נשמר ✓");render()});break;
  }
 });
 document.addEventListener("change",e=>{const t=e.target;
- if(t.dataset.f){const[k,id]=t.dataset.f.split(":"),p=prod(id);if(k==="active")p.active=t.checked;else if(k==="sale")p.sale=Math.min(90,Math.max(0,+t.value))/100;else p[k]=Math.max(0,+t.value);save();toast("נשמר ✓");render()}
- else if(t.dataset.cact){DB.coupons[+t.dataset.cact].active=t.checked;save()}
- else if(t.id==="e_file"&&t.files[0]){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),k=Math.min(1,700/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);window._ed.img=c.toDataURL("image/jpeg",.82);$("#e_prev").src=window._ed.img};im.src=r.result};r.readAsDataURL(t.files[0])}
+ if(t.dataset.f){const[k,id]=t.dataset.f.split(":");const v=k==="active"?t.checked:k==="sale"?Math.min(90,Math.max(0,+t.value))/100:Math.max(0,+t.value);run(async()=>{await api("PUT","/api/admin/product/"+id,{[k]:v},true);await loadAdmin();toast("נשמר ✓");render()})}
+ else if(t.dataset.cact){const c=DB.coupons[+t.dataset.cact];run(async()=>{await api("POST","/api/admin/coupon",{...c,active:t.checked},true);await loadAdmin()})}
+ else if(t.id==="e_file"&&t.files[0]){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),k=Math.min(1,700/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);window._ed.img=c.toDataURL("image/jpeg",.8);$("#e_prev").src=window._ed.img};im.src=r.result};r.readAsDataURL(t.files[0])}
  else if(["sort","fSale","fOrg","fSea"].includes(t.id))fillGrid();
 });
 document.addEventListener("input",e=>{if(e.target.id==="q")fillGrid();if(e.target.id==="oq"){oq=e.target.value;const p=e.target.selectionStart;render();const n=$("#oq");n.focus();n.setSelectionRange(p,p)}});
-function saveProd(){const e=window._ed,g=i=>$("#e_"+i).value;const isNew=!prod(e.__id);
- const name=g("name").trim();if(name.length<2){$("#eerr").textContent="נא למלא שם";return}if(!(+g("price")>0)){$("#eerr").textContent="מחיר חייב להיות גדול מ-0";return}
- const months=g("months").split(",").map(x=>+x.trim()).filter(x=>x>=1&&x<=12);
- const p=isNew?{id:"p"+Date.now().toString(36),pop:0}:prod(e.__id);
- Object.assign(p,{name,origin:g("origin"),cat:g("cat"),unit:g("unit"),price:+g("price"),sale:Math.min(90,Math.max(0,+g("sale")))/100,stock:Math.max(0,+g("stock")),kcal:+g("kcal"),desc:g("desc"),note:g("note"),months,org:$("#e_org").checked,img:e.img,active:e.active!==false});
- if(isNew)DB.products.push(p);save();window._ed=null;toast("נשמר ✓");location.hash="#/admin/products"}
-render();
+async function saveProd(){const e=window._ed,g=i=>$("#e_"+i).value;const isNew=e.__id==="new";
+ const name=g("name").trim();if(name.length<2)throw new Error("נא למלא שם");if(!(+g("price")>0))throw new Error("מחיר חייב להיות גדול מ-0");
+ let img=e.img;if(img&&img.startsWith("data:")){const j=await api("POST","/api/admin/image",{data:img},true);img=j.url}
+ const body={name,origin:g("origin"),cat:g("cat"),unit:g("unit"),price:+g("price"),sale:Math.min(90,Math.max(0,+g("sale")))/100,stock:Math.max(0,+g("stock")),kcal:+g("kcal"),desc:g("desc"),note:g("note"),months:g("months").split(",").map(x=>+x.trim()).filter(x=>x>=1&&x<=12),org:$("#e_org").checked,img,active:e.active!==false};
+ await api(isNew?"POST":"PUT","/api/admin/product"+(isNew?"":"/"+e.__id),body,true);window._ed=null;await loadAdmin();toast("נשמר ✓");location.hash="#/admin/products"}
+async function boot(){$("#app").innerHTML='<div class="login" style="margin-top:30vh">טוען את החנות…</div>';
+ try{await loadShop();render()}catch(err){$("#app").innerHTML=`<div class="login" style="margin-top:20vh"><h2>החנות לא זמינה כרגע</h2><p>${esc(err.message)}</p><button class="btn" onclick="boot()">נסו שוב</button></div>`}}
+setInterval(()=>{if(isAdmin()&&adminLoaded&&location.hash.startsWith("#/admin")&&!openOrd&&!document.activeElement?.matches("input,textarea,select")&&!location.hash.includes("products/"))loadAdmin().then(render).catch(()=>{})},30000);
+boot();
