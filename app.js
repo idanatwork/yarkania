@@ -185,7 +185,8 @@ function csv(){const rows=[["מספר","תאריך","לקוח","טלפון","ס�
 
 /* ============ ROUTER + EVENTS ============ */
 let openOrd=null;
-function render(){
+function render(){const y=window.scrollY,f={};["q","sort"].forEach(k=>{const e=document.getElementById(k);if(e)f[k]=e.value});["fSale","fOrg","fSea"].forEach(k=>{const e=document.getElementById(k);if(e)f[k]=e.checked});const ap=document.getElementById("app");ap.style.minHeight=ap.offsetHeight+"px";const hs=location.hash;_render();for(const k in f){const e=document.getElementById(k);if(e){if(typeof f[k]==="boolean")e.checked=f[k];else e.value=f[k]}}if(f.q!==undefined||f.sort!==undefined||f.fSale!==undefined){if(document.getElementById("grid"))fillGrid()}if(hs===lastH)window.scrollTo(0,y);setTimeout(()=>{ap.style.minHeight=""},350)}
+function _render(){
  const h=location.hash.replace(/^#\/?/,""),[a,b,c]=h.split("/");const app=$("#app");
  if(a==="admin"){if(isAdmin()&&!adminLoaded){app.innerHTML='<div class="login">טוען…</div>';loadAdmin().then(render).catch(()=>{TOKEN="";render()});return}app.innerHTML=vAdmin(b||"",c)+(openOrd?orderDrawer(openOrd):"");return}
  let v;
