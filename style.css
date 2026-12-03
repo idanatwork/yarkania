@@ -97,5 +97,26 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
 .side{align-items:center}.side a{align-self:center}
 
 html{overflow-x:clip;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}body{overflow-x:clip}a,button,input,select,label,.tab,.click{touch-action:manipulation}
-@media(max-width:860px){input,select,textarea{font-size:16px !important}.p,.btn,.tab,.step button{transition:none}}
+@media(max-width:860px){input,select,textarea{font-size:16px !important}}
 html.lock,html.lock body{overflow:hidden}.toast{bottom:calc(20px + env(safe-area-inset-bottom))}
+
+/* motion */
+@keyframes fu{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes drin{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes drout{to{transform:translateX(-100%)}}
+@keyframes bmp{0%{transform:scale(1)}35%{transform:scale(1.14)}100%{transform:scale(1)}}
+#app.enter{animation:fu .32s ease-out}
+.p,.box,.how>div{animation:fu .4s cubic-bezier(.2,.7,.2,1) both}
+.p:nth-child(2),.box:nth-child(2){animation-delay:.04s}.p:nth-child(3),.box:nth-child(3){animation-delay:.08s}.p:nth-child(4){animation-delay:.12s}.p:nth-child(5){animation-delay:.16s}.p:nth-child(n+6){animation-delay:.2s}
+.p img,.box .ph img,.big img,.ci img{opacity:0;transition:opacity .45s ease}.p img.ld,.box .ph img.ld,.big img.ld,.ci img.ld{opacity:1}
+.ov.on{animation:fi .25s ease both}.ov.on.out{animation:fi .2s ease reverse both}
+.dr.on{transform:none;animation:drin .3s cubic-bezier(.2,.8,.2,1) both}.dr.on.out{animation:drout .2s ease-in both}
+.cartbtn.bump{animation:bmp .35s ease}
+.btn,.tab,.step button,.cartbtn{transition:transform .12s ease,background-color .2s,box-shadow .2s,opacity .2s}
+.btn:active,.tab:active,.step button:active,.cartbtn:active{transform:scale(.95)}
+.tab.on{transition:background-color .25s,color .25s}
+.bar i{transition:width .4s ease}
+.top{transition:box-shadow .2s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}.p img,.box .ph img,.big img,.ci img{opacity:1}}
+.step span{min-width:68px;white-space:nowrap;padding:0 4px;box-sizing:border-box}

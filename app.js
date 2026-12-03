@@ -85,7 +85,7 @@ function fillGrid(){
  let L=DB.products.filter(p=>p.active&&(cat==="all"||p.cat===cat)&&(!q||p.name.includes(q))&&(!$("#fSale").checked||p.sale)&&(!$("#fOrg").checked||p.org)&&(!$("#fSea").checked||inSeason(p)));
  if(sort==="pa")L.sort((a,b)=>price(a)-price(b));else if(sort==="pd")L.sort((a,b)=>price(b)-price(a));else if(sort==="az")L.sort((a,b)=>a.name.localeCompare(b.name,"he"));else L.sort((a,b)=>(b.stock>0)-(a.stock>0)||b.pop-a.pop||b.sale-a.sale);
  $("#resCnt").textContent=L.length+" מוצרים";
- $("#grid").innerHTML=L.length?L.map(pcard).join(""):`<div class="empty" style="grid-column:1/-1">לא נמצאו מוצרים 🌿</div>`}
+ morph($("#grid"),L.length?L.map(pcard).join(""):`<div class="empty" style="grid-column:1/-1">לא נמצאו מוצרים 🌿</div>`)}
 function boxCard(b,i){const it=boxLive(b);if(!it.length)return"";const sum=it.reduce((a,[id,q])=>a+price(prod(id))*q,0),fin=sum*(1-b.disc);
  return `<div class="box"><div class="ph">${it.slice(0,4).map(([id])=>`<img loading="lazy" decoding="async" src="${prod(id).img}" alt="">`).join("")}</div><div class="bd"><h3>${b.n}</h3><small>${b.d}</small><small>${it.map(([id])=>prod(id).name).join(" · ")}</small><div class="row"><div><div class="price">${fmt(fin)}</div><div class="save">חיסכון ${fmt(sum-fin)} (${Math.round(b.disc*100)}%)</div></div><button class="btn" data-box="${i}">הוספת הסל</button></div></div></div>`}
 function vProduct(id){const p=prod(id);if(!p||!p.active)return head()+`<div class="page"><div class="empty">המוצר לא נמצא. <a href="#/">חזרה לחנות</a></div></div>`+foot();
@@ -185,18 +185,35 @@ function csv(){const rows=[["מספר","תאריך","לקוח","טלפון","ס�
 
 /* ============ ROUTER + EVENTS ============ */
 let openOrd=null;
+/* ---- in-place DOM patching: no flashes, no image reloads ---- */
+function morph(a,html){const t=document.createElement("template");t.innerHTML=html;sync(a,t.content)}
+function sameEl(x,y){return x.nodeType===y.nodeType&&(x.nodeType!==1||x.tagName===y.tagName)}
+function syncAttrs(a,b){for(const at of [...a.attributes])if(!b.hasAttribute(at.name))a.removeAttribute(at.name);for(const at of [...b.attributes])if(a.getAttribute(at.name)!==at.value)a.setAttribute(at.name,at.value)}
+function sync(a,b){if(a.id==="grid"&&!b.childNodes.length&&a.childNodes.length)return;
+ const ac=[...a.childNodes],bc=[...b.childNodes];
+ bc.forEach((n,i)=>{const o=ac[i];
+  if(!o){a.appendChild(document.importNode(n,true));return}
+  if(!sameEl(o,n)){a.replaceChild(document.importNode(n,true),o);return}
+  if(n.nodeType!==1){if(o.nodeValue!==n.nodeValue)o.nodeValue=n.nodeValue;return}
+  syncAttrs(o,n);const tg=o.tagName,act=document.activeElement===o;
+  if(tg==="TEXTAREA"){if(!act)o.value=n.textContent;return}
+  if(tg==="INPUT"){if(!act){if(o.type==="checkbox"||o.type==="radio")o.checked=n.hasAttribute("checked");else o.value=n.getAttribute("value")||""}return}
+  sync(o,n);
+  if(tg==="SELECT"&&!act){const sel=[...n.options].findIndex(x=>x.hasAttribute("selected"));if(sel>=0)o.selectedIndex=sel}});
+ while(a.childNodes.length>bc.length)a.removeChild(a.lastChild)}
 function render(){const y=window.scrollY,f={};["q","sort"].forEach(k=>{const e=document.getElementById(k);if(e)f[k]=e.value});["fSale","fOrg","fSea"].forEach(k=>{const e=document.getElementById(k);if(e)f[k]=e.checked});const ap=document.getElementById("app");ap.style.minHeight=ap.offsetHeight+"px";const hs=location.hash;_render();for(const k in f){const e=document.getElementById(k);if(e){if(typeof f[k]==="boolean")e.checked=f[k];else e.value=f[k]}}if(f.q!==undefined||f.sort!==undefined||f.fSale!==undefined){if(document.getElementById("grid"))fillGrid()}document.documentElement.classList.toggle("lock",!!(drawer||openOrd));if(hs===lastH)window.scrollTo(0,y);setTimeout(()=>{ap.style.minHeight=""},350)}
 function _render(){
  const h=location.hash.replace(/^#\/?/,""),[a,b,c]=h.split("/");const app=$("#app");
  if(a==="admin"){if(isAdmin()&&!adminLoaded){app.innerHTML='<div class="login">טוען…</div>';loadAdmin().then(render).catch(()=>{TOKEN="";render()});return}app.innerHTML=vAdmin(b||"",c)+(openOrd?orderDrawer(openOrd):"");return}
  let v;
  if(a==="p")v=vProduct(b);else if(a==="checkout")v=vCheckout();else if(a==="order"){v=vOrder(b);setTimeout(()=>refreshOrder(b),0)}else if(a==="track")v=vTrack();else if(a==="about")v=vAbout();else if(a==="boxes")v=vBoxes();else v=vHome();
- app.innerHTML=v+(drawer?drawerHtml():"");
+ morph(app,v+(drawer?drawerHtml():""));
  if(!a||a==="")fillGrid();
 }
 let lastH=location.hash;
-window.addEventListener("hashchange",()=>{drawer=false;openOrd=null;window._ed=null;if(lastH.split("/")[0]!==location.hash.split("/")[0]||true)window.scrollTo(0,0);lastH=location.hash;render()});
-function add(id,d){const p=prod(id);let q=Math.max(0,+((cart[id]||0)+d*stepOf(p)).toFixed(2));if(q>p.stock){q=p.stock;toast("זה כל המלאי שיש ("+lab(p,p.stock)+")")}if(q)cart[id]=q;else delete cart[id];saveCart();render()}
+function bump(){const b=document.querySelector(".cartbtn");if(b){b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")}}
+window.addEventListener("hashchange",()=>{setTimeout(()=>{const a=document.getElementById("app");a.classList.remove("enter");void a.offsetWidth;a.classList.add("enter")},0);drawer=false;openOrd=null;window._ed=null;if(lastH.split("/")[0]!==location.hash.split("/")[0]||true)window.scrollTo(0,0);lastH=location.hash;render()});
+function add(id,d){const p=prod(id);let q=Math.max(0,+((cart[id]||0)+d*stepOf(p)).toFixed(2));if(q>p.stock){q=p.stock;toast("זה כל המלאי שיש ("+lab(p,p.stock)+")")}if(q)cart[id]=q;else delete cart[id];saveCart();render();bump()}
 async function run(f){try{await f()}catch(e){toast(e.message||"שגיאה");$("#eerr")&&($("#eerr").textContent=e.message)}}
 document.addEventListener("click",e=>{
  const t=e.target.closest("[data-a],[data-m],[data-cat],[data-box],[data-act],[data-go],[data-mode],[data-slot],[data-subst],[data-pay],[data-ord],[data-of],[data-setst],[data-cdel]");if(!t)return;
@@ -214,7 +231,7 @@ document.addEventListener("click",e=>{
  else if(d.setst){const[n,s]=d.setst.split(":");run(async()=>{await setStatus(+n,s);render()})}
  else if(d.cdel){run(async()=>{await api("DELETE","/api/admin/coupon/"+encodeURIComponent(DB.coupons[+d.cdel].code),null,true);await loadAdmin();render()})}
  else switch(d.act){
-  case"cart":drawer=true;render();break;case"close":drawer=false;if(!t.closest("a"))render();else setTimeout(render,0);break;
+  case"cart":drawer=true;render();break;case"close":drawer=false;if(!t.closest("a")){const dr=document.querySelector(".dr.on");if(dr){dr.classList.add("out");const ov=document.querySelector(".ov.on");ov&&ov.classList.add("out");setTimeout(render,200)}else render()}else setTimeout(render,0);break;
   case"coupon":run(async()=>{readForm();const code=$("#cpn").value.trim().toUpperCase();window._cmsg="";if(!code){ck.coupon="";ck.cdef=null}else{const j=await api("POST","/api/coupon",{code});if(j.ok){ck.coupon=code;ck.cdef=j.coupon}else{ck.coupon="";ck.cdef=null;window._cmsg="קוד קופון לא תקין"}}render()});break;
   case"place":submitOrder();break;
   case"track":run(async()=>{const n=+$("#t_num").value,ph=$("#t_ph").value.replace(/[-\s]/g,"");try{const j=await api("GET",`/api/track?num=${n}&phone=${ph}`);window._trk=j.order;render()}catch(err){window._trk=null;render();$("#terr").textContent=err.message}});break;
@@ -244,3 +261,5 @@ async function boot(){$("#app").innerHTML='<div class="login" style="margin-top:
  try{await loadShop();render()}catch(err){$("#app").innerHTML=`<div class="login" style="margin-top:20vh"><h2>החנות לא זמינה כרגע</h2><p>${esc(err.message)}</p><button class="btn" onclick="boot()">נסו שוב</button></div>`}}
 setInterval(()=>{if(isAdmin()&&adminLoaded&&location.hash.startsWith("#/admin")&&!openOrd&&!document.activeElement?.matches("input,textarea,select")&&!location.hash.includes("products/"))loadAdmin().then(render).catch(()=>{})},30000);
 boot();
+
+["load","error"].forEach(ev=>document.addEventListener(ev,e=>{const i=e.target;if(i&&i.tagName==="IMG")i.classList.add("ld")},true));
