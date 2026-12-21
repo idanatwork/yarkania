@@ -83,7 +83,7 @@ let prUI = {
   importParsed: [],
   modalMsg: "",
   modalErr: "",
-  rulesOpen: false,
+  rulesOpen: true,
 };
 
 function loadPricingState() {
@@ -607,13 +607,13 @@ function renderRowInlineValue(row) {
 
 function renderModeSeg(row, compact = false) {
   const opts = [
-    ["default", compact ? "רגיל" : "ברירת מחדל"],
-    ["pct", "%"],
-    ["fix", "₪"],
-    ["manual", "ידני"],
+    ["default", compact ? "אוטו׳" : "אוטומטי", "מחיר סיטונאי + פקטור ברירת המחדל"],
+    ["pct", compact ? "%" : "% אישי", "פקטור באחוזים למוצר זה"],
+    ["fix", compact ? "₪" : "₪ אישי", "תוספת קבועה בשקלים למוצר זה"],
+    ["manual", "ידני", "מחיר קבוע ללא עדכון מהמחירון"],
   ];
-  return `<div class="pr-seg" role="group" aria-label="מצב תמחור ל${esc(row.p.name)}">${opts.map(([k, l]) =>
-    `<button type="button" class="${row.mode === k ? "on" : ""}" data-pr-mode="${row.p.id}:${k}">${l}</button>`
+  return `<div class="pr-seg" role="group" aria-label="מצב תמחור ל${esc(row.p.name)}">${opts.map(([k, l, tip]) =>
+    `<button type="button" class="${row.mode === k ? "on" : ""}" data-pr-mode="${row.p.id}:${k}" title="${tip}">${l}</button>`
   ).join("")}</div>`;
 }
 
@@ -801,28 +801,67 @@ function aPrices() {
   const selectedChanged = allRows.filter(r => prUI.selected.has(r.p.id) && r.changed);
   const allVisibleSelected = rows.length > 0 && rows.every(r => prUI.selected.has(r.p.id));
 
-  const moagDate = MARKET.sources.moag?.date;
-  const plantsDate = MARKET.sources.plants?.date;
+  const moag = MARKET.sources.moag;
+  const plants = MARKET.sources.plants;
+  const moagDate = moag?.date;
+  const plantsDate = plants?.date;
+  const lastSyncStr = MARKET.updatedAt ? new Date(MARKET.updatedAt).toLocaleString("he-IL", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+
+  const sampleRow = allRows.find(r => r.p.id === "tomato" && r.basePrice) || allRows.find(r => r.basePrice && r.mode !== "manual");
+  let sampleHtml = "";
+  if (sampleRow && sampleRow.basePrice) {
+    const rawDemo = PR.defaultMode === "fix"
+      ? sampleRow.basePrice + Number(PR.defaultValue)
+      : sampleRow.basePrice * (1 + Number(PR.defaultValue) / 100);
+    const finDemo = roundPrice(rawDemo);
+    const fTxt = PR.defaultMode === "fix" ? `+₪${PR.defaultValue}` : `+${PR.defaultValue}%`;
+    sampleHtml = `<div class="pr-formula" id="pr-formula">
+      <span class="pr-fl-lbl">דוגמה חיה:</span>
+      <span>${esc(sampleRow.p.name)} (<bdi dir="ltr">${fmt(sampleRow.basePrice)}</bdi> סיטונאי${sampleRow.match ? ` · ${esc(sampleRow.match.sourceLabel)}` : ""})</span>
+      <span class="pr-fl-op">←</span>
+      <span class="pr-fl-chip"><bdi dir="ltr">${fTxt}</bdi></span>
+      <span class="pr-fl-op">←</span>
+      <span><bdi dir="ltr">${fmt(rawDemo)}</bdi></span>
+      <span class="pr-fl-op">←</span>
+      <b class="pr-fl-res"><bdi dir="ltr">${fmt(finDemo)}</bdi> באתר</b>
+    </div>`;
+  }
 
   return `
   <div class="pr-page">
     <div class="pr-head">
       <div>
         <h1>מחירון יומי</h1>
-        <div class="pr-sources">
-          ${plantsDate ? `<span class="pr-src-badge live">● מועצת הצמחים · ${heDate(plantsDate)}</span>` : ""}
-          ${moagDate ? `<span class="pr-src-badge">משרד החקלאות · ${heDate(moagDate)}</span>` : ""}
-          ${MARKET.loading ? `<span class="pr-src-badge">טוען מחירון…</span>` : ""}
-          ${MARKET.err ? `<span class="pr-src-badge err">${esc(MARKET.err)}</span>` : ""}
-        </div>
+        <p class="pr-subtitle">מחירים מתעדכנים מול המחירונים הסיטונאיים של מועצת הצמחים ומשרד החקלאות, בתוספת הפקטור שהגדרת.</p>
       </div>
       <div class="pr-head-actions">
-        <button type="button" class="btn alt" data-pr-modal="import">ייבוא</button>
+        <button type="button" class="btn alt" data-pr-modal="import">ייבוא טבלה</button>
         <button type="button" class="btn alt" data-pr-modal="history">היסטוריה</button>
         <button type="button" class="btn alt" data-pr-modal="settings" aria-label="הגדרות מקור">⚙</button>
         <button type="button" class="btn" data-pr-act="sync-market" ${MARKET.loading ? "disabled" : ""}>↻ רענון</button>
       </div>
     </div>
+
+    <div class="pr-feed-strip" aria-label="מקורות נתונים סיטונאיים">
+      <a class="pr-feed-card ${plantsDate ? "live" : ""}" href="https://plants.moonsite.co.il/" target="_blank" rel="noopener">
+        <div class="pr-fc-top">
+          <span class="pr-fc-dot ${plantsDate ? "live" : ""}"></span>
+          <b>מועצת הצמחים · תקליט ירקות</b>
+          <span class="pr-fc-ext">↖</span>
+        </div>
+        <div class="pr-fc-meta">${plantsDate ? `מחירון ${heDate(plantsDate)} · ${(plants.items || []).length} פריטים · משיכה אוטומטית יומית` : (MARKET.loading ? "טוען נתונים…" : "לא נטען")}</div>
+      </a>
+      <a class="pr-feed-card ${moagDate ? "snap" : ""}" href="https://prices.moag.gov.il/" target="_blank" rel="noopener">
+        <div class="pr-fc-top">
+          <span class="pr-fc-dot ${moagDate ? "snap" : ""}"></span>
+          <b>משרד החקלאות · תוצרת הארץ</b>
+          <span class="pr-fc-ext">↖</span>
+        </div>
+        <div class="pr-fc-meta">${moagDate ? `מחירון ${heDate(moagDate)} · ${(moag.items || []).length} פריטים (פירות וירקות) · עדכון דרך ייבוא/סקריפט` : (MARKET.loading ? "טוען נתונים…" : "לא נטען")}</div>
+      </a>
+    </div>
+    ${MARKET.err ? `<div class="pr-src-badge err">${esc(MARKET.err)}</div>` : ""}
+    ${lastSyncStr ? `<div class="pr-sync-note">קריאת קובץ מחירון אחרונה: <b>${esc(lastSyncStr)}</b> · <a href="data/daily-prices.json" target="_blank" rel="noopener">צפייה בנתונים הגולמיים (JSON)</a></div>` : ""}
 
     <div class="pr-kpis">
       <div class="kpi"><small>מקושרים למחירון</small><b><bdi dir="ltr">${linkedCount}<span class="pr-kpi-sub">/${allRows.length}</span></bdi></b></div>
@@ -834,8 +873,8 @@ function aPrices() {
     <section class="panel pr-global">
       <div class="pr-global-top" data-pr-act="toggle-rules">
         <div>
-          <h3>חוק תמחור ברירת מחדל</h3>
-          <small class="pr-gsum">פקטור <b><bdi dir="ltr">${PR.defaultMode === "fix" ? `+₪${PR.defaultValue}` : `+${PR.defaultValue}%`}</bdi></b> · ${esc(ROUND_LABELS[PR.rounding])} · איכות <b>${esc(TIER_LABELS[PR.tier])}</b> · מקור <b>${esc(PREF_LABELS[PR.sourcePref])}</b></small>
+          <h3>הגדרת פקטור אוטומטי (ברירת מחדל לכל המוצרים)</h3>
+          <small class="pr-gsum">כל שינוי כאן מחשב מחדש את כל המוצרים במצב <b>אוטו׳</b> · כרגע: <b id="pr-gsum-val"><bdi dir="ltr">${PR.defaultMode === "fix" ? `+₪${PR.defaultValue}` : `+${PR.defaultValue}%`}</bdi></b> · ${esc(ROUND_LABELS[PR.rounding])}</small>
         </div>
         <span class="pr-chev ${prUI.rulesOpen ? "open" : ""}">⌄</span>
       </div>
@@ -847,7 +886,7 @@ function aPrices() {
               <button type="button" class="${PR.defaultMode === "fix" ? "on" : ""}" data-pr-gmode="fix">₪ שקלים</button>
             </div>
           </label>
-          <label>ערך פקטור ברירת מחדל (${PR.defaultMode === "pct" ? "%" : "₪"})
+          <label>ערך פקטור (${PR.defaultMode === "pct" ? "%" : "₪"})
             <div class="pr-def-input">
               <input type="number" inputmode="decimal" step="${PR.defaultMode === "pct" ? "1" : "0.5"}" min="-50" max="500" id="pr-def-val" value="${PR.defaultValue}">
               <div class="pr-presets">
@@ -867,6 +906,7 @@ function aPrices() {
             <select id="pr-srcpref">${Object.entries(PREF_LABELS).map(([k, l]) => `<option value="${k}" ${PR.sourcePref === k ? "selected" : ""}>${l}</option>`).join("")}</select>
           </label>
         </div>
+        ${sampleHtml}
         <div class="pr-global-foot">
           <button type="button" class="btn alt" data-pr-act="reset-all-default">איפוס כל המוצרים לברירת מחדל</button>
           <button type="button" class="btn alt" data-pr-act="select-changed">סמן את כל השינויים (${changedRows.length})</button>
@@ -897,6 +937,8 @@ function aPrices() {
         ["unmapped", `ללא התאמה (${allRows.filter(r => r.status === "unmapped" && r.mode !== "manual").length})`],
       ].map(([k, l]) => `<button type="button" class="tab ${prUI.filter === k ? "on" : ""}" data-pr-flt="${k}">${l}</button>`).join("")}
     </div>
+
+    <div class="pr-legend"><b>אוטו׳</b> = סיטונאי + פקטור ברירת מחדל · <b>%</b> / <b>₪</b> = פקטור אישי למוצר · <b>ידני</b> = מחיר קבוע ללא סנכרון</div>
 
     <div class="pr-desk tw">
       <table class="t pr-table">
@@ -1241,8 +1283,19 @@ document.addEventListener("input", e => {
       PR.defaultValue = n;
       savePricingState();
       DB.products.forEach(p => { if (getRule(p.id).mode === "default") refreshPricingRowLive(p.id); });
-      const sum = document.querySelector(".pr-gsum");
-      if (sum) sum.innerHTML = `פקטור <b><bdi dir="ltr">${PR.defaultMode === "fix" ? `+₪${PR.defaultValue}` : `+${PR.defaultValue}%`}</bdi></b> · ${esc(ROUND_LABELS[PR.rounding])} · איכות <b>${esc(TIER_LABELS[PR.tier])}</b> · מקור <b>${esc(PREF_LABELS[PR.sourcePref])}</b>`;
+      const fTxt = PR.defaultMode === "fix" ? `+₪${PR.defaultValue}` : `+${PR.defaultValue}%`;
+      const gval = $("#pr-gsum-val");
+      if (gval) gval.innerHTML = `<bdi dir="ltr">${fTxt}</bdi>`;
+      const formEl = $("#pr-formula");
+      if (formEl) {
+        const sr = DB.products.map(calcPricingRow).find(r => r.p.id === "tomato" && r.basePrice) || DB.products.map(calcPricingRow).find(r => r.basePrice && r.mode !== "manual");
+        if (sr && sr.basePrice) {
+          const rawDemo = PR.defaultMode === "fix" ? sr.basePrice + n : sr.basePrice * (1 + n / 100);
+          const finDemo = roundPrice(rawDemo);
+          formEl.innerHTML = `<span class="pr-fl-lbl">דוגמה חיה:</span><span>${esc(sr.p.name)} (<bdi dir="ltr">${fmt(sr.basePrice)}</bdi> סיטונאי${sr.match ? ` · ${esc(sr.match.sourceLabel)}` : ""})</span><span class="pr-fl-op">←</span><span class="pr-fl-chip"><bdi dir="ltr">${fTxt}</bdi></span><span class="pr-fl-op">←</span><span><bdi dir="ltr">${fmt(rawDemo)}</bdi></span><span class="pr-fl-op">←</span><b class="pr-fl-res"><bdi dir="ltr">${fmt(finDemo)}</bdi> באתר</b>`;
+        }
+      }
+      document.querySelectorAll("[data-pr-preset]").forEach(btn => btn.classList.toggle("on", Number(btn.dataset.prPreset) === n));
     }
   } else if (t.dataset.prVal) {
     const id = t.dataset.prVal;
