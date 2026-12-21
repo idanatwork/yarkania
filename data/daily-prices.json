@@ -1,0 +1,832 @@
+{
+  "updatedAt": "2026-12-21T21:34:28Z",
+  "sources": {
+    "moag": {
+      "label": "משרד החקלאות (תוצרת הארץ)",
+      "url": "https://prices.moag.gov.il/",
+      "date": "2026-12-20",
+      "scope": "שוק צריפין · פירות וירקות",
+      "items": [
+        {
+          "name": "אבוקדו אטינגר",
+          "gradeA": 5.0,
+          "premium": 7.38,
+          "unit": "kg"
+        },
+        {
+          "name": "אבוקדו האס",
+          "gradeA": 7.0,
+          "premium": 8.8,
+          "unit": "kg"
+        },
+        {
+          "name": "אבטיח מיני",
+          "gradeA": 5.0,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "אגס ספדונה קוטר 6.5",
+          "gradeA": null,
+          "premium": 12.87,
+          "unit": "kg"
+        },
+        {
+          "name": "אננס יבוא",
+          "gradeA": null,
+          "premium": 20.0,
+          "unit": "kg"
+        },
+        {
+          "name": "אננס יחידה",
+          "gradeA": null,
+          "premium": 25.0,
+          "unit": "unit"
+        },
+        {
+          "name": "אפרסמון טריומף קוטר 6.5",
+          "gradeA": null,
+          "premium": 9.86,
+          "unit": "kg"
+        },
+        {
+          "name": "אשכולית אדומות",
+          "gradeA": 3.25,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "בטטה",
+          "gradeA": 3.0,
+          "premium": 5.35,
+          "unit": "kg"
+        },
+        {
+          "name": "בננות",
+          "gradeA": 5.0,
+          "premium": 7.03,
+          "unit": "kg"
+        },
+        {
+          "name": "בצל אדום יבוא",
+          "gradeA": 4.0,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "בצל אדום מקומי",
+          "gradeA": 4.39,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "בצל אורי קוטר 45-77",
+          "gradeA": 4.5,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "בצל יבש יבוא",
+          "gradeA": 4.0,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "בצל ירוק ארוז יחידה",
+          "gradeA": null,
+          "premium": 4.0,
+          "unit": "unit"
+        },
+        {
+          "name": "בצל ירוק תפזורת",
+          "gradeA": null,
+          "premium": 5.0,
+          "unit": "kg"
+        },
+        {
+          "name": "בצל ריברסייד",
+          "gradeA": 4.3,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "ברוקולי ארוז",
+          "gradeA": null,
+          "premium": 8.29,
+          "unit": "kg"
+        },
+        {
+          "name": "גויבות",
+          "gradeA": null,
+          "premium": 12.0,
+          "unit": "kg"
+        },
+        {
+          "name": "גזר ארוז",
+          "gradeA": null,
+          "premium": 3.6,
+          "unit": "kg"
+        },
+        {
+          "name": "גזר תפזורת",
+          "gradeA": 3.0,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "דלורית",
+          "gradeA": 3.28,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "דלעת 10-25 ק\"ג",
+          "gradeA": 3.92,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "חסה עגולה יח' 1",
+          "gradeA": 3.7,
+          "premium": null,
+          "unit": "unit"
+        },
+        {
+          "name": "חסה ערבית יח' 1",
+          "gradeA": 3.2,
+          "premium": null,
+          "unit": "unit"
+        },
+        {
+          "name": "חציל חממה",
+          "gradeA": 3.0,
+          "premium": 5.12,
+          "unit": "kg"
+        },
+        {
+          "name": "כרוב אדום 0.5-1 ק\"ג",
+          "gradeA": 4.49,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "כרוב לבן 0.8-1 ק\"ג",
+          "gradeA": 1.98,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "כרובית 1.0-1.2 ק\"ג",
+          "gradeA": 8.79,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "לוף 7-10 ס\"מ",
+          "gradeA": 7.69,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "לימון קוטר 7",
+          "gradeA": 5.0,
+          "premium": 6.27,
+          "unit": "kg"
+        },
+        {
+          "name": "לפת קוטר 70-90",
+          "gradeA": 5.31,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "מלון גליה",
+          "gradeA": 5.25,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "מלון כתום אננס",
+          "gradeA": 6.13,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "מלון שרנטה",
+          "gradeA": 7.0,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "מלפפון",
+          "gradeA": 13.14,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "סלק קוטר 60-85",
+          "gradeA": 5.08,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "עגבניות אשכולות",
+          "gradeA": 8.0,
+          "premium": 9.05,
+          "unit": "kg"
+        },
+        {
+          "name": "עגבניות חממה",
+          "gradeA": 7.18,
+          "premium": 7.63,
+          "unit": "kg"
+        },
+        {
+          "name": "עגבניות שרי אשכולות",
+          "gradeA": 10.83,
+          "premium": 10.31,
+          "unit": "kg"
+        },
+        {
+          "name": "עגבניות שרי תמר",
+          "gradeA": 14.5,
+          "premium": 19.33,
+          "unit": "kg"
+        },
+        {
+          "name": "עגבניות תמר",
+          "gradeA": 7.0,
+          "premium": 8.0,
+          "unit": "kg"
+        },
+        {
+          "name": "ענב בהיר SBS יבוא",
+          "gradeA": null,
+          "premium": 12.67,
+          "unit": "kg"
+        },
+        {
+          "name": "ענב בהיר אוטם קריספ",
+          "gradeA": null,
+          "premium": 19.0,
+          "unit": "kg"
+        },
+        {
+          "name": "ענב בהיר ביג פרל",
+          "gradeA": null,
+          "premium": 11.0,
+          "unit": "kg"
+        },
+        {
+          "name": "ענב כהה קרימסון יבוא",
+          "gradeA": null,
+          "premium": 14.25,
+          "unit": "kg"
+        },
+        {
+          "name": "פומלה אדומה",
+          "gradeA": 6.5,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "פומלה לבנה",
+          "gradeA": 6.86,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "פומלית",
+          "gradeA": 3.15,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "פטריות שמפניון",
+          "gradeA": null,
+          "premium": 21.0,
+          "unit": "kg"
+        },
+        {
+          "name": "פלפל אדום חממה",
+          "gradeA": null,
+          "premium": 6.52,
+          "unit": "kg"
+        },
+        {
+          "name": "פלפל חריף ירוק",
+          "gradeA": 5.73,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "פלפל ירוק כהה קוטר 60-70",
+          "gradeA": null,
+          "premium": 5.0,
+          "unit": "kg"
+        },
+        {
+          "name": "פלפל צהוב קוטר 65-75",
+          "gradeA": null,
+          "premium": 5.24,
+          "unit": "kg"
+        },
+        {
+          "name": "פסיפלורה ארוז",
+          "gradeA": null,
+          "premium": 39.2,
+          "unit": "kg"
+        },
+        {
+          "name": "פפאיה",
+          "gradeA": null,
+          "premium": 15.0,
+          "unit": "kg"
+        },
+        {
+          "name": "צנון 70-90 קוטר",
+          "gradeA": 3.0,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "צנוניות ארוז",
+          "gradeA": null,
+          "premium": 4.33,
+          "unit": "kg"
+        },
+        {
+          "name": "קולורבי 0.5-1 ק\"ג",
+          "gradeA": 4.38,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "קיווי ברונו",
+          "gradeA": null,
+          "premium": 11.33,
+          "unit": "kg"
+        },
+        {
+          "name": "קיווי היורד",
+          "gradeA": null,
+          "premium": 11.0,
+          "unit": "kg"
+        },
+        {
+          "name": "קיווי יבוא",
+          "gradeA": null,
+          "premium": 13.75,
+          "unit": "kg"
+        },
+        {
+          "name": "קינרס (ארטישוק) אנונה",
+          "gradeA": null,
+          "premium": 27.75,
+          "unit": "kg"
+        },
+        {
+          "name": "קינרס (ארטישוק) סגול",
+          "gradeA": 15.39,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "קליפים (קלמנטינה) מיכל",
+          "gradeA": 5.58,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "קליפים (קלמנטינה) מירב",
+          "gradeA": 6.47,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "קשוא מקומי",
+          "gradeA": 4.0,
+          "premium": 8.85,
+          "unit": "kg"
+        },
+        {
+          "name": "רימון",
+          "gradeA": null,
+          "premium": 9.17,
+          "unit": "kg"
+        },
+        {
+          "name": "שום יבוא",
+          "gradeA": 8.82,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "שומר",
+          "gradeA": 2.96,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "שזיף בלק דיימונד",
+          "gradeA": null,
+          "premium": 6.17,
+          "unit": "kg"
+        },
+        {
+          "name": "שעועית ירוקה ארוזה 7-10 ס\"מ",
+          "gradeA": 14.0,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "שעועית ירוקה תפזורת 7-10 ס\"מ",
+          "gradeA": 17.75,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "תירס ארוז",
+          "gradeA": 7.09,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "תפוז ולנסיה",
+          "gradeA": 4.06,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "תפוז טבורי",
+          "gradeA": 4.57,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "תפוח אדמה דזירה ארוז",
+          "gradeA": null,
+          "premium": 6.92,
+          "unit": "kg"
+        },
+        {
+          "name": "תפוח אדמה דזירה תפזורת",
+          "gradeA": 3.15,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "תפוח אדמה לבן ארוז",
+          "gradeA": null,
+          "premium": 6.78,
+          "unit": "kg"
+        },
+        {
+          "name": "תפוח אדמה לבן תפזורת",
+          "gradeA": 3.15,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "תפוח גלה קוטר 6.5",
+          "gradeA": null,
+          "premium": 7.94,
+          "unit": "kg"
+        },
+        {
+          "name": "תפוח גרני סמיט קוטר 6.5",
+          "gradeA": null,
+          "premium": 7.1,
+          "unit": "kg"
+        },
+        {
+          "name": "תפוח גרני סמיט קוטר 7",
+          "gradeA": null,
+          "premium": 7.98,
+          "unit": "kg"
+        },
+        {
+          "name": "תפוח גרני סמיט קוטר 7.5",
+          "gradeA": null,
+          "premium": 7.2,
+          "unit": "kg"
+        },
+        {
+          "name": "תפוח זהוב דלישס קוטר 6.5",
+          "gradeA": null,
+          "premium": 7.0,
+          "unit": "kg"
+        },
+        {
+          "name": "תפוח זהוב דלישס קוטר 7",
+          "gradeA": null,
+          "premium": 7.23,
+          "unit": "kg"
+        },
+        {
+          "name": "תפוח זהוב דלישס קוטר 7.5",
+          "gradeA": null,
+          "premium": 7.2,
+          "unit": "kg"
+        },
+        {
+          "name": "תפוח סטרקינג דל קוטר 6.5",
+          "gradeA": null,
+          "premium": 7.0,
+          "unit": "kg"
+        },
+        {
+          "name": "תפוח סטרקינג דל קוטר 7",
+          "gradeA": null,
+          "premium": 7.1,
+          "unit": "kg"
+        },
+        {
+          "name": "תפוח סטרקינג דל קוטר 7.5",
+          "gradeA": null,
+          "premium": 7.2,
+          "unit": "kg"
+        },
+        {
+          "name": "תפוח פינק ליידי יבוא",
+          "gradeA": null,
+          "premium": 12.07,
+          "unit": "kg"
+        },
+        {
+          "name": "תפוח פינק ליידי קוטר 6.5",
+          "gradeA": null,
+          "premium": 8.0,
+          "unit": "kg"
+        },
+        {
+          "name": "תפוח פינק ליידי קוטר 7",
+          "gradeA": null,
+          "premium": 8.35,
+          "unit": "kg"
+        },
+        {
+          "name": "תפוח פינק ליידי קוטר 7.5",
+          "gradeA": null,
+          "premium": 8.35,
+          "unit": "kg"
+        }
+      ]
+    },
+    "plants": {
+      "label": "מועצת הצמחים (תקליט ירקות)",
+      "url": "https://plants.moonsite.co.il/",
+      "date": "2026-12-21",
+      "scope": "ירקות ארצי",
+      "items": [
+        {
+          "name": "אבטיח",
+          "gradeA": 3.5,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "אבטיח אישי",
+          "gradeA": 5.0,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "בטטות איכות מעולה",
+          "gradeA": 8.5,
+          "premium": 9.0,
+          "unit": "kg"
+        },
+        {
+          "name": "בצל ירוק",
+          "gradeA": 12.0,
+          "premium": 13.0,
+          "unit": "kg"
+        },
+        {
+          "name": "ברוקולי באריזה קמעונית",
+          "gradeA": 10.0,
+          "premium": 11.0,
+          "unit": "kg"
+        },
+        {
+          "name": "גזר באריזה קמעונית",
+          "gradeA": 4.2,
+          "premium": 4.7,
+          "unit": "kg"
+        },
+        {
+          "name": "גזר באריזה קמעונית איכות מעולה",
+          "gradeA": 4.7,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "גזר בשקים",
+          "gradeA": 3.8,
+          "premium": 4.2,
+          "unit": "kg"
+        },
+        {
+          "name": "דלורית",
+          "gradeA": 4.5,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "דלעת",
+          "gradeA": 5.0,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "זוקיני ירוק",
+          "gradeA": 18.0,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "חסה 8 יחידות",
+          "gradeA": 3.5,
+          "premium": 3.75,
+          "unit": "unit",
+          "packNote": "מחושב מתוך אריזה של 8 יח׳"
+        },
+        {
+          "name": "חציל",
+          "gradeA": 7.0,
+          "premium": 7.5,
+          "unit": "kg"
+        },
+        {
+          "name": "חציל בלאדי",
+          "gradeA": 6.5,
+          "premium": 7.0,
+          "unit": "kg"
+        },
+        {
+          "name": "כרוב אדום",
+          "gradeA": 6.2,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "כרוב לבן",
+          "gradeA": 3.8,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "כרובית",
+          "gradeA": 9.0,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "לוף",
+          "gradeA": 9.0,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "לפת איכות מעולה",
+          "gradeA": 7.0,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "מלון גליה מעולה",
+          "gradeA": 5.5,
+          "premium": 6.0,
+          "unit": "kg"
+        },
+        {
+          "name": "מלון כתום",
+          "gradeA": 6.5,
+          "premium": 7.0,
+          "unit": "kg"
+        },
+        {
+          "name": "מלפפון חממה",
+          "gradeA": 15.0,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "סלק",
+          "gradeA": 4.5,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "עגבניות באשכולות",
+          "gradeA": 10.8,
+          "premium": 11.3,
+          "unit": "kg"
+        },
+        {
+          "name": "עגבניות חממה",
+          "gradeA": 8.2,
+          "premium": 8.7,
+          "unit": "kg"
+        },
+        {
+          "name": "עגבניות שרי אשכולות איכות מעולה",
+          "gradeA": 14.0,
+          "premium": 15.0,
+          "unit": "kg"
+        },
+        {
+          "name": "עגבניות שרי צבעוני",
+          "gradeA": 16.0,
+          "premium": 17.0,
+          "unit": "kg"
+        },
+        {
+          "name": "עגבניות שרי תמר",
+          "gradeA": 16.0,
+          "premium": 17.0,
+          "unit": "kg"
+        },
+        {
+          "name": "פלפל אדום איכות מעולה",
+          "gradeA": 6.5,
+          "premium": 7.0,
+          "unit": "kg"
+        },
+        {
+          "name": "פלפל בהיר",
+          "gradeA": 8.0,
+          "premium": 8.5,
+          "unit": "kg"
+        },
+        {
+          "name": "פלפל חריף",
+          "gradeA": 8.5,
+          "premium": 9.0,
+          "unit": "kg"
+        },
+        {
+          "name": "פלפל ירוק מזני בלוקי",
+          "gradeA": 5.5,
+          "premium": 6.0,
+          "unit": "kg"
+        },
+        {
+          "name": "פלפל כתום",
+          "gradeA": 6.5,
+          "premium": 7.0,
+          "unit": "kg"
+        },
+        {
+          "name": "פלפל צהוב איכות מעולה",
+          "gradeA": 7.0,
+          "premium": 7.5,
+          "unit": "kg"
+        },
+        {
+          "name": "צנון",
+          "gradeA": 7.0,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "קולורבי",
+          "gradeA": 6.0,
+          "premium": 6.5,
+          "unit": "kg"
+        },
+        {
+          "name": "קישואים איכות מעולה",
+          "gradeA": 12.0,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "שום",
+          "gradeA": 18.0,
+          "premium": null,
+          "unit": "kg"
+        },
+        {
+          "name": "שומר",
+          "gradeA": 5.0,
+          "premium": 5.5,
+          "unit": "kg"
+        },
+        {
+          "name": "שעועית ירוקה",
+          "gradeA": 18.0,
+          "premium": 19.0,
+          "unit": "kg"
+        },
+        {
+          "name": "תירס באריזה קמעונית",
+          "gradeA": 8.5,
+          "premium": 9.5,
+          "unit": "kg"
+        }
+      ]
+    }
+  }
+}
