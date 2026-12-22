@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T21:34:28Z",
+  "updatedAt": "2026-12-22T13:17:01Z",
   "sources": {
     "moag": {
       "label": "משרד החקלאות (תוצרת הארץ)",
@@ -576,7 +576,7 @@
     "plants": {
       "label": "מועצת הצמחים (תקליט ירקות)",
       "url": "https://plants.moonsite.co.il/",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "scope": "ירקות ארצי",
       "items": [
         {
@@ -672,13 +672,13 @@
         },
         {
           "name": "כרוב לבן",
-          "gradeA": 3.8,
+          "gradeA": 3.5,
           "premium": null,
           "unit": "kg"
         },
         {
           "name": "כרובית",
-          "gradeA": 9.0,
+          "gradeA": 8.0,
           "premium": null,
           "unit": "kg"
         },
@@ -708,7 +708,7 @@
         },
         {
           "name": "מלפפון חממה",
-          "gradeA": 15.0,
+          "gradeA": 16.0,
           "premium": null,
           "unit": "kg"
         },
@@ -744,8 +744,8 @@
         },
         {
           "name": "עגבניות שרי תמר",
-          "gradeA": 16.0,
-          "premium": 17.0,
+          "gradeA": 17.0,
+          "premium": 18.0,
           "unit": "kg"
         },
         {
@@ -762,8 +762,8 @@
         },
         {
           "name": "פלפל חריף",
-          "gradeA": 8.5,
-          "premium": 9.0,
+          "gradeA": 8.0,
+          "premium": 8.5,
           "unit": "kg"
         },
         {
@@ -798,7 +798,7 @@
         },
         {
           "name": "קישואים איכות מעולה",
-          "gradeA": 12.0,
+          "gradeA": 14.0,
           "premium": null,
           "unit": "kg"
         },
