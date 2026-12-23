@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T13:17:01Z",
+  "updatedAt": "2026-12-23T12:56:29Z",
   "sources": {
     "moag": {
       "label": "משרד החקלאות (תוצרת הארץ)",
@@ -576,7 +576,7 @@
     "plants": {
       "label": "מועצת הצמחים (תקליט ירקות)",
       "url": "https://plants.moonsite.co.il/",
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "scope": "ירקות ארצי",
       "items": [
         {
@@ -641,7 +641,7 @@
         },
         {
           "name": "זוקיני ירוק",
-          "gradeA": 18.0,
+          "gradeA": 19.0,
           "premium": null,
           "unit": "kg"
         },
@@ -654,8 +654,8 @@
         },
         {
           "name": "חציל",
-          "gradeA": 7.0,
-          "premium": 7.5,
+          "gradeA": 8.0,
+          "premium": 8.5,
           "unit": "kg"
         },
         {
@@ -672,7 +672,7 @@
         },
         {
           "name": "כרוב לבן",
-          "gradeA": 3.5,
+          "gradeA": 3.8,
           "premium": null,
           "unit": "kg"
         },
@@ -708,20 +708,20 @@
         },
         {
           "name": "מלפפון חממה",
-          "gradeA": 16.0,
+          "gradeA": 17.0,
           "premium": null,
           "unit": "kg"
         },
         {
           "name": "סלק",
-          "gradeA": 4.5,
+          "gradeA": 5.0,
           "premium": null,
           "unit": "kg"
         },
         {
           "name": "עגבניות באשכולות",
-          "gradeA": 10.8,
-          "premium": 11.3,
+          "gradeA": 11.5,
+          "premium": 12.0,
           "unit": "kg"
         },
         {
@@ -756,8 +756,8 @@
         },
         {
           "name": "פלפל בהיר",
-          "gradeA": 8.0,
-          "premium": 8.5,
+          "gradeA": 8.5,
+          "premium": 9.0,
           "unit": "kg"
         },
         {
@@ -780,8 +780,8 @@
         },
         {
           "name": "פלפל צהוב איכות מעולה",
-          "gradeA": 7.0,
-          "premium": 7.5,
+          "gradeA": 8.0,
+          "premium": 8.5,
           "unit": "kg"
         },
         {
@@ -798,7 +798,7 @@
         },
         {
           "name": "קישואים איכות מעולה",
-          "gradeA": 14.0,
+          "gradeA": 16.0,
           "premium": null,
           "unit": "kg"
         },
