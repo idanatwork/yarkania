@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T12:26:51Z",
+  "updatedAt": "2026-12-28T15:16:24Z",
   "sources": {
     "moag": {
       "label": "משרד החקלאות (תוצרת הארץ)",
@@ -576,7 +576,7 @@
     "plants": {
       "label": "מועצת הצמחים (תקליט ירקות)",
       "url": "https://plants.moonsite.co.il/",
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "scope": "ירקות ארצי",
       "items": [
         {
@@ -708,13 +708,13 @@
         },
         {
           "name": "מלפפון חממה",
-          "gradeA": 8.5,
+          "gradeA": 7.0,
           "premium": null,
           "unit": "kg"
         },
         {
           "name": "סלק",
-          "gradeA": 5.5,
+          "gradeA": 6.0,
           "premium": null,
           "unit": "kg"
         },
@@ -798,7 +798,7 @@
         },
         {
           "name": "קישואים איכות מעולה",
-          "gradeA": 9.5,
+          "gradeA": 8.0,
           "premium": null,
           "unit": "kg"
         },
