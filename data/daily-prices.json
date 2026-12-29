@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T15:16:24Z",
+  "updatedAt": "2026-12-29T14:20:11Z",
   "sources": {
     "moag": {
       "label": "משרד החקלאות (תוצרת הארץ)",
@@ -576,7 +576,7 @@
     "plants": {
       "label": "מועצת הצמחים (תקליט ירקות)",
       "url": "https://plants.moonsite.co.il/",
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "scope": "ירקות ארצי",
       "items": [
         {
@@ -654,8 +654,8 @@
         },
         {
           "name": "חציל",
-          "gradeA": 6.0,
-          "premium": 6.5,
+          "gradeA": 6.5,
+          "premium": 7.0,
           "unit": "kg"
         },
         {
@@ -672,7 +672,7 @@
         },
         {
           "name": "כרוב לבן",
-          "gradeA": 2.7,
+          "gradeA": 2.9,
           "premium": null,
           "unit": "kg"
         },
@@ -714,7 +714,7 @@
         },
         {
           "name": "סלק",
-          "gradeA": 6.0,
+          "gradeA": 7.0,
           "premium": null,
           "unit": "kg"
         },
@@ -750,8 +750,8 @@
         },
         {
           "name": "פלפל אדום איכות מעולה",
-          "gradeA": 6.5,
-          "premium": 7.0,
+          "gradeA": 7.0,
+          "premium": 7.5,
           "unit": "kg"
         },
         {
@@ -774,14 +774,14 @@
         },
         {
           "name": "פלפל כתום",
-          "gradeA": 8.0,
-          "premium": 8.5,
+          "gradeA": 8.5,
+          "premium": 9.0,
           "unit": "kg"
         },
         {
           "name": "פלפל צהוב איכות מעולה",
-          "gradeA": 8.0,
-          "premium": 8.5,
+          "gradeA": 8.5,
+          "premium": 9.0,
           "unit": "kg"
         },
         {
@@ -798,7 +798,7 @@
         },
         {
           "name": "קישואים איכות מעולה",
-          "gradeA": 8.0,
+          "gradeA": 7.0,
           "premium": null,
           "unit": "kg"
         },
@@ -810,8 +810,8 @@
         },
         {
           "name": "שומר",
-          "gradeA": 4.0,
-          "premium": 4.5,
+          "gradeA": 4.5,
+          "premium": 5.0,
           "unit": "kg"
         },
         {
