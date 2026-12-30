@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T14:20:11Z",
+  "updatedAt": "2026-12-30T13:28:52Z",
   "sources": {
     "moag": {
       "label": "משרד החקלאות (תוצרת הארץ)",
@@ -576,7 +576,7 @@
     "plants": {
       "label": "מועצת הצמחים (תקליט ירקות)",
       "url": "https://plants.moonsite.co.il/",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "scope": "ירקות ארצי",
       "items": [
         {
@@ -672,7 +672,7 @@
         },
         {
           "name": "כרוב לבן",
-          "gradeA": 2.9,
+          "gradeA": 3.0,
           "premium": null,
           "unit": "kg"
         },
@@ -708,7 +708,7 @@
         },
         {
           "name": "מלפפון חממה",
-          "gradeA": 7.0,
+          "gradeA": 7.5,
           "premium": null,
           "unit": "kg"
         },
@@ -720,14 +720,14 @@
         },
         {
           "name": "עגבניות באשכולות",
-          "gradeA": 11.5,
-          "premium": 12.0,
+          "gradeA": 12.0,
+          "premium": 12.5,
           "unit": "kg"
         },
         {
           "name": "עגבניות חממה",
-          "gradeA": 8.5,
-          "premium": 9.0,
+          "gradeA": 9.0,
+          "premium": 9.5,
           "unit": "kg"
         },
         {
@@ -744,14 +744,14 @@
         },
         {
           "name": "עגבניות שרי תמר",
-          "gradeA": 17.0,
-          "premium": 18.0,
+          "gradeA": 18.0,
+          "premium": 19.0,
           "unit": "kg"
         },
         {
           "name": "פלפל אדום איכות מעולה",
-          "gradeA": 7.0,
-          "premium": 7.5,
+          "gradeA": 7.5,
+          "premium": 8.0,
           "unit": "kg"
         },
         {
@@ -768,20 +768,20 @@
         },
         {
           "name": "פלפל ירוק מזני בלוקי",
-          "gradeA": 5.5,
-          "premium": 6.0,
+          "gradeA": 6.5,
+          "premium": 7.0,
           "unit": "kg"
         },
         {
           "name": "פלפל כתום",
-          "gradeA": 8.5,
-          "premium": 9.0,
+          "gradeA": 9.0,
+          "premium": 9.5,
           "unit": "kg"
         },
         {
           "name": "פלפל צהוב איכות מעולה",
-          "gradeA": 8.5,
-          "premium": 9.0,
+          "gradeA": 9.0,
+          "premium": 9.5,
           "unit": "kg"
         },
         {
