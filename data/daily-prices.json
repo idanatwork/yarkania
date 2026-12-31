@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T13:28:52Z",
+  "updatedAt": "2026-12-31T13:43:54Z",
   "sources": {
     "moag": {
       "label": "משרד החקלאות (תוצרת הארץ)",
@@ -576,7 +576,7 @@
     "plants": {
       "label": "מועצת הצמחים (תקליט ירקות)",
       "url": "https://plants.moonsite.co.il/",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "scope": "ירקות ארצי",
       "items": [
         {
@@ -672,7 +672,7 @@
         },
         {
           "name": "כרוב לבן",
-          "gradeA": 3.0,
+          "gradeA": 3.3,
           "premium": null,
           "unit": "kg"
         },
@@ -738,8 +738,8 @@
         },
         {
           "name": "עגבניות שרי צבעוני",
-          "gradeA": 16.0,
-          "premium": 17.0,
+          "gradeA": 17.0,
+          "premium": 18.0,
           "unit": "kg"
         },
         {
@@ -750,8 +750,8 @@
         },
         {
           "name": "פלפל אדום איכות מעולה",
-          "gradeA": 7.5,
-          "premium": 8.0,
+          "gradeA": 8.0,
+          "premium": 8.5,
           "unit": "kg"
         },
         {
@@ -762,8 +762,8 @@
         },
         {
           "name": "פלפל חריף",
-          "gradeA": 6.0,
-          "premium": 6.5,
+          "gradeA": 6.5,
+          "premium": 7.0,
           "unit": "kg"
         },
         {
@@ -792,8 +792,8 @@
         },
         {
           "name": "קולורבי",
-          "gradeA": 6.0,
-          "premium": 6.5,
+          "gradeA": 6.5,
+          "premium": 7.0,
           "unit": "kg"
         },
         {
@@ -810,8 +810,8 @@
         },
         {
           "name": "שומר",
-          "gradeA": 4.5,
-          "premium": 5.0,
+          "gradeA": 5.5,
+          "premium": 6.0,
           "unit": "kg"
         },
         {
